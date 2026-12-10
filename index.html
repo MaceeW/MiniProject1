@@ -256,35 +256,11 @@
 <div class="tip" id="tip"></div>
 
 <script src="shared.js"></script>
+<script src="data.js"></script>
 <script>
 const { showTip, hideTip, fmtSigned, renderRestModule } = window.CourtEdge;
 
-async function fetchEndpoint(url) {
-  const res = await fetch(url);
-  const text = await res.text();
-  if (text.trim().startsWith('<?php')) {
-    throw new Error('PHP is not executing on this server (api.php returned raw PHP source). Open this project via Purdue web hosting or a PHP server.');
-  }
-  let data;
-  try {
-    data = JSON.parse(text);
-  } catch (e) {
-    throw new Error(`${url} returned invalid JSON (HTTP ${res.status}): ${text.slice(0, 160)}`);
-  }
-  if (!res.ok || (data && !Array.isArray(data) && data.error)) {
-    const detail = data && (data.detail || data.error) ? `${data.error || 'Error'}${data.detail ? ': ' + data.detail : ''}` : `HTTP ${res.status}`;
-    throw new Error(`${url} failed — ${detail}`);
-  }
-  return data;
-}
-
-Promise.all([
-  fetchEndpoint('api.php?q=seasons'),
-  fetchEndpoint('api.php?q=teams'),
-  fetchEndpoint('api.php?q=rest'),
-  fetchEndpoint('api.php?q=rest-detail').catch(() => []),
-  fetchEndpoint('api.php?q=restvenue')
-]).then(([rawSeasons, rawTeams, rest, restDetail, restVenue]) => {
+window.CourtEdgeData.load().then(({ seasons: rawSeasons, teams: rawTeams, rest, restDetail, restVenue }) => {
   const seasons = rawSeasons.map(d => ({
     season: Number(d.season),
     team_home_away: String(d.team_home_away).toLowerCase(),
@@ -325,11 +301,8 @@ Promise.all([
   initTeamExplorer(teams);
 }).catch(err => {
   const banner = d3.select('#errorBanner');
-  const protoNote = window.location.protocol === 'file:'
-    ? ' You opened this file directly via <code>file://</code>; browsers block PHP requests unless served over HTTP on a PHP server.'
-    : '';
   banner.attr('hidden', null).html(
-    `<strong>Unable to load live box-score data from <code>api.php</code>.</strong>${protoNote}<br>` +
+    '<strong>Unable to load the project CSV data.</strong><br>' +
     `<span style="font-size:13px;color:var(--muted)">Detail: ${err && err.message ? err.message : String(err)}</span>`
   );
   console.error(err);
