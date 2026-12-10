@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
@@ -61,14 +61,17 @@
   <section class="chapter">
     <div class="chapter-intro">
       <div>
-        <h2>Performance by days of rest</h2>
+        <h2>Performance by days of rest &mdash; and the "rest vs. rust" sweet spot</h2>
         <p class="chapter-desc">Each game's rest is counted from that team's previous game in the same season.</p>
       </div>
-      <div class="pill-tabs" id="metricToggle" role="group" aria-label="Select rest metric">
-        <button type="button" data-metric="win_pct" aria-pressed="true">Win rate</button>
-        <button type="button" data-metric="avg_margin" aria-pressed="false">Avg margin</button>
-        <button type="button" data-metric="avg_fg_pct" aria-pressed="false">Shooting %</button>
-        <button type="button" data-metric="avg_turnovers" aria-pressed="false">Turnovers</button>
+      <div class="controls">
+        <select id="restSeasonPick" name="restSeason" aria-label="Filter rest view by season"></select>
+        <div class="pill-tabs" id="metricToggle" role="group" aria-label="Select rest metric">
+          <button type="button" data-metric="win_pct" aria-pressed="true">Win rate</button>
+          <button type="button" data-metric="avg_margin" aria-pressed="false">Avg margin</button>
+          <button type="button" data-metric="avg_fg_pct" aria-pressed="false">Shooting %</button>
+          <button type="button" data-metric="avg_turnovers" aria-pressed="false">Turnovers</button>
+        </div>
       </div>
     </div>
 
@@ -90,6 +93,23 @@
       </div>
     </div>
 
+    <div class="surface-card rest-diff-card">
+      <div class="rest-diff-header">
+        <div>
+          <h3 class="sub-heading">Head-to-head rest differential: Home rest vs. Away rest</h3>
+          <p class="sub-note" id="restDiffNote" style="margin-bottom:10px">
+            Comparing paired games by relative rest isolates physical recovery from facing a road team on a back-to-back.
+          </p>
+        </div>
+        <div class="legend legend-inline" style="margin-bottom:6px">
+          <span class="legend-item"><i class="swatch swatch-box" style="background:var(--accent)"></i>Home rest edge</span>
+          <span class="legend-item"><i class="swatch swatch-box" style="background:var(--ink)"></i>Even rest</span>
+          <span class="legend-item"><i class="swatch swatch-box" style="background:var(--secondary)"></i>Away rest edge</span>
+        </div>
+      </div>
+      <svg id="restDiffChart" viewBox="0 0 760 250" role="img" aria-label="Home win rate by rest differential between home and away teams"></svg>
+    </div>
+
     <div class="rest-tables-grid">
       <div>
         <h3 class="sub-heading">Three-tier summary</h3>
@@ -100,7 +120,7 @@
       </div>
       <div>
         <h3 class="sub-heading">Four-tier breakdown</h3>
-        <p class="sub-note">Separates 2&ndash;3 day turnarounds from 4+ day extended breaks.</p>
+        <p class="sub-note rest-sweet-callout" id="restDetailNote">Separates 2&ndash;3 day turnarounds from 4+ day extended breaks.</p>
         <div class="table-scroll">
           <table class="data-table" id="restDetailTable"></table>
         </div>
@@ -117,18 +137,28 @@
 <script>
 const { fmtSigned, renderRestModule } = window.CourtEdge;
 
-window.CourtEdgeData.load().then(({ rest, restDetail: detail, restVenue: venue }) => {
-  const { restRows } = renderRestModule({
+window.CourtEdgeData.load().then(({ seasons, rest, restDetail: detail, restVenue: venue, restDiff, restBySeason }) => {
+  const restApi = renderRestModule({
     restRaw: rest,
     detailRaw: Array.isArray(detail) ? detail : [],
     venueRaw: venue,
+    diffRaw: restDiff,
+    restBySeason,
     narrativeSelector: '#restHeroSummary',
   });
 
-  const back = restRows.find(d => d.rest_group === 'Consecutive day');
-  const oneDay = restRows.find(d => d.rest_group === '1 day off');
-  const rested = restRows.find(d => d.rest_group === '2+ days off');
-  const totalGames = d3.sum(restRows, d => d.games);
+  const years = [...new Set(seasons.map(d => Number(d.season)))].sort((a, b) => b - a);
+  const sel = d3.select('#restSeasonPick');
+  sel.append('option').attr('value', 'all').text('All ten seasons (2017–2026)');
+  years.forEach(y => sel.append('option').attr('value', y).text(`${y} regular season`));
+  sel.on('change', function () {
+    restApi.setSeason(this.value);
+  });
+
+  const back = rest.find(d => d.rest_group === 'Consecutive day');
+  const oneDay = rest.find(d => d.rest_group === '1 day off');
+  const rested = rest.find(d => d.rest_group === '2+ days off');
+  const totalGames = d3.sum(rest, d => d.games);
   const gap = back && rested ? (rested.win_pct - back.win_pct).toFixed(1) : '—';
 
   d3.select('#restKpiStrip').html(`
