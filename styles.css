@@ -136,6 +136,43 @@ body {
   font-weight: 600;
 }
 
+.story-finding {
+  max-width: 760px;
+  margin: 30px auto 0;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: 8px;
+}
+
+.story-finding-value {
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.story-finding-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.story-finding-detail {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 /* ---------- Open Typographic Headline Stats (No Boxes) ---------- */
 .headline-stats {
   max-width: 1020px;
@@ -310,6 +347,14 @@ input[type="search"]:focus {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 24px 26px;
+}
+
+.team-chart-card {
+  overflow-x: auto;
+}
+
+#teamChart {
+  min-width: 900px;
 }
 
 .sub-heading {
@@ -792,6 +837,12 @@ svg {
   .spotlight-kpis,
   .split-metrics {
     grid-template-columns: 1fr;
+  }
+
+  .story-finding {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
   }
 
   .hbar-row {

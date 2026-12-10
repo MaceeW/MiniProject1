@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home Court &mdash; NCAA Women's Basketball</title>
+<title>Nothing Better Than Winning At Home</title>
+<link rel="icon" type="image/png" href="thumbnail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
@@ -20,14 +21,12 @@
         <path d="M2 16 H30 M16 2 V30" stroke="#FAF8F5" stroke-width="1.6" fill="none"/>
         <path d="M6 6 C11 11, 11 21, 6 26 M26 6 C21 11, 21 21, 26 26" stroke="#FAF8F5" stroke-width="1.6" fill="none"/>
       </svg>
-      <span>Home Court</span>
     </a>
     <nav class="site-nav" aria-label="Page navigation">
       <a href="#overview" class="is-active">Overview</a>
       <a href="#trends">Season trends</a>
       <a href="#teams">Team explorer</a>
       <a href="#rest">Rest &amp; fatigue</a>
-      <a href="rest.html">Rest view</a>
     </nav>
   </div>
 </header>
@@ -47,12 +46,12 @@
   <p class="story-lead" id="heroSummary">
     Across ten regular seasons of NCAA Division I women's basketball, home teams hold a steady edge on the scoreboard while back-to-back games chip away at shooting and win rate.
   </p>
-
-  <div class="headline-stats" id="kpiStrip" aria-label="Headline statistics">
-    <div class="stat-item is-featured"><span class="stat-figure num">&mdash;</span><span class="stat-label">Latest home win rate</span><span class="stat-sub">Waiting for data...</span></div>
-    <div class="stat-item"><span class="stat-figure num">&mdash;</span><span class="stat-label">Latest home margin</span><span class="stat-sub">Waiting for data...</span></div>
-    <div class="stat-item"><span class="stat-figure num">&mdash;</span><span class="stat-label">Back-to-back drop</span><span class="stat-sub">Waiting for data...</span></div>
-    <div class="stat-item"><span class="stat-figure num">&mdash;</span><span class="stat-label">Regular-season games</span><span class="stat-sub">Waiting for data...</span></div>
+  <div class="story-finding" role="status" aria-live="polite">
+    <span class="story-finding-value num" id="restFindingValue">— pp</span>
+    <div>
+      <p class="story-finding-title" id="restFindingTitle">Rest-day win-rate difference</p>
+      <p class="story-finding-detail" id="restFindingDetail">Loading rest comparison…</p>
+    </div>
   </div>
 </section>
 
@@ -121,16 +120,6 @@
     </div>
   </section>
 
-  <div class="court-divider" aria-hidden="true">
-    <div class="court-divider-line"></div>
-    <svg width="22" height="22" viewBox="0 0 32 32">
-      <circle cx="16" cy="16" r="13" fill="none" stroke="#D4C5B0" stroke-width="1.6"/>
-      <path d="M3 16 H29 M16 3 V29" stroke="#D4C5B0" stroke-width="1.4" fill="none"/>
-      <path d="M7 7 C11 11, 11 21, 7 25 M25 7 C21 11, 21 21, 25 25" stroke="#D95D24" stroke-width="1.4" fill="none"/>
-    </svg>
-    <div class="court-divider-line"></div>
-  </div>
-
   <!-- Team Explorer -->
   <section class="chapter" id="teams">
     <div class="chapter-intro">
@@ -140,14 +129,14 @@
       </div>
       <div class="controls">
         <div class="search-wrap">
-          <input type="search" id="teamSearch" placeholder="Search a team, e.g. Purdue" autocomplete="off" aria-label="Search a team">
-          <ul id="teamResults" hidden></ul>
+          <input type="search" id="teamSearch" placeholder="Search all programs" autocomplete="off" role="combobox" aria-label="Search a team" aria-controls="teamResults" aria-autocomplete="list" aria-expanded="false">
+          <ul id="teamResults" role="listbox" hidden></ul>
         </div>
       </div>
     </div>
 
-    <div class="surface-card">
-      <svg id="teamChart" viewBox="0 0 1120 230" role="img" aria-label="Distribution of home advantage across Division I programs"></svg>
+    <div class="surface-card team-chart-card" tabindex="0" aria-label="Scrollable home-court edge beeswarm chart">
+      <svg id="teamChart" viewBox="0 0 1120 320" role="img" aria-label="Distribution of home advantage across Division I programs"></svg>
     </div>
 
     <div class="spotlight" id="teamPanel">
@@ -158,7 +147,7 @@
       <div class="pill-tabs" id="teamFilterBtns" role="group" aria-label="Leaderboard filter">
         <button type="button" data-filter="all" aria-pressed="true">All qualified</button>
         <button type="button" data-filter="top_edge" aria-pressed="false">Strongest home edge (&ge; +15 pp)</button>
-        <button type="button" data-filter="negative" aria-pressed="false">Road-resilient (&le; 0 pp)</button>
+        <button type="button" data-filter="negative" aria-pressed="false">Road-resilient (&lt; +15 pp)</button>
         <button type="button" data-filter="elite" aria-pressed="false">65%+ win programs</button>
       </div>
       <button type="button" class="btn-flat" id="toggleAllRows">Show all programs</button>
@@ -237,6 +226,28 @@
           <table class="data-table" id="restDetailTable"></table>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="data-methods">
+    <div class="chapter-intro">
+      <div>
+        <h2>Data and methods</h2>
+        <p class="chapter-desc">
+          Source: the <a href="https://uofi.app.box.com/s/vhbl9evt5aoqyiduq4pkgehm5on9cuaq">official 2027 Love Data Week NCAA Women's Basketball dataset</a>,
+          including regular-season Division I game logs and team data for 2017&ndash;2026.
+        </p>
+      </div>
+    </div>
+    <div class="surface-card">
+      <h3 class="sub-heading">Data preparation</h3>
+      <p>
+        The data was filtered to regular-season games; opponent scores were mapped; duplicate rows and records
+        with missing statistics were removed; rest intervals were calculated; and team colors were extracted.
+      </p>
+      <p class="sub-note">
+        Prepared files: <code>cleaned_team_box.csv</code>, <code>cleaned_teams.csv</code>, and <code>colors.csv</code>.
+      </p>
     </div>
   </section>
 
@@ -333,13 +344,26 @@ function drawHeaderAndKpis(seasons, restRows) {
 
   const b2b = restRows.find(d => d.rest_group === 'Consecutive day');
   const rested = restRows.find(d => d.rest_group === '2+ days off');
-  const restGap = b2b && rested ? (rested.win_pct - b2b.win_pct).toFixed(1) : '—';
+  const restGapValue = b2b && rested ? rested.win_pct - b2b.win_pct : null;
+  const restGap = restGapValue === null ? '—' : Math.abs(restGapValue).toFixed(1);
 
   d3.select('#heroSummary').html(
     `Across <strong>${d3.format(',')(totalGames)}</strong> regular-season games (${first.season}&ndash;${last.season}), ` +
     `home teams won <strong>${last.win_pct.toFixed(1)}%</strong> in ${last.season} and outscored visitors by ` +
-    `<strong>${fmtSigned(last.avg_margin, 1)} points</strong> per game, up from <strong>${fmtSigned(first.avg_margin, 1)}</strong> in ${first.season}. ` +
-    `Playing on consecutive days drops win rate by <strong>${restGap} percentage points</strong>.`
+    `<strong>${fmtSigned(last.avg_margin, 1)} points</strong> per game, up from <strong>${fmtSigned(first.avg_margin, 1)}</strong> in ${first.season}.`
+  );
+  d3.select('#restFindingValue').text(restGapValue === null ? '— pp' : fmtSigned(restGapValue, 1, ' pp'));
+  d3.select('#restFindingTitle').text(
+    restGapValue === null
+      ? 'Rest-day win-rate difference'
+      : restGapValue >= 0
+        ? 'Win rate was higher with 2+ days off'
+        : 'Win rate was higher on consecutive days'
+  );
+  d3.select('#restFindingDetail').text(
+    b2b && rested
+      ? `${rested.win_pct.toFixed(1)}% with 2+ days off vs. ${b2b.win_pct.toFixed(1)}% on consecutive days, across ${first.season}–${last.season} regular seasons.`
+      : 'Rest comparison is unavailable.'
   );
 
   d3.select('#kpiStrip').html(`
@@ -680,7 +704,7 @@ function initTeamExplorer(teams) {
 
   const svg = d3.select('#teamChart');
   const W = 1120;
-  const H = 230;
+  const H = 320;
   const m = { top: 28, right: 28, bottom: 42, left: 28 };
 
   const x = d3.scaleLinear()
@@ -738,8 +762,10 @@ function initTeamExplorer(teams) {
     .attr('cx', d => d.x)
     .attr('cy', d => d.y)
     .attr('r', 4.3)
-    .attr('fill', 'var(--secondary)')
-    .attr('fill-opacity', 0.52)
+    .attr('fill', d => d.team_color)
+    .attr('fill-opacity', 1)
+    .attr('stroke', 'none')
+    .attr('stroke-width', 0)
     .on('mousemove', (e, d) => {
       showTip(
         e,
@@ -761,11 +787,11 @@ function initTeamExplorer(teams) {
   function selectTeam(team) {
     selectedTeam = team;
     dots
-      .attr('fill', t => (t === team ? 'var(--accent)' : 'var(--secondary)'))
-      .attr('fill-opacity', t => (t === team ? 1 : 0.18))
-      .attr('stroke', t => (t === team ? 'var(--ink)' : 'none'))
-      .attr('stroke-width', t => (t === team ? 1.5 : 0))
-      .attr('r', t => (t === team ? 8 : 4.3));
+      .attr('fill', t => t.team_color)
+      .attr('fill-opacity', 1)
+      .attr('stroke', 'none')
+      .attr('stroke-width', 0)
+      .attr('r', t => (searchQuery && startsWithSearch(t.team_location, searchQuery) ? 6 : 4.3));
 
     d3.select('#teamPanel').html(`
       <div class="spotlight-grid">
@@ -802,12 +828,11 @@ function initTeamExplorer(teams) {
   function getFilteredTeams() {
     let list = teams.slice();
     if (activeFilter === 'top_edge') list = list.filter(t => t.home_advantage >= 15);
-    else if (activeFilter === 'negative') list = list.filter(t => t.home_advantage <= 0);
+    else if (activeFilter === 'negative') list = list.filter(t => t.home_advantage < 15);
     else if (activeFilter === 'elite') list = list.filter(t => t.overall_win_pct >= 65);
 
     if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      list = list.filter(t => t.team_location.toLowerCase().includes(q));
+      list = list.filter(t => startsWithSearch(t.team_location, searchQuery));
     }
 
     list.sort((a, b) => {
@@ -881,46 +906,72 @@ function initTeamExplorer(teams) {
 
   const results = d3.select('#teamResults');
   const byName = [...teams].sort((a, b) => d3.ascending(a.team_location, b.team_location));
-  const closeResults = () => results.attr('hidden', true).html('');
+  const searchInput = d3.select('#teamSearch');
+  function startsWithSearch(name, query) {
+    return name.toLowerCase().startsWith(query.toLowerCase());
+  }
 
-  d3.select('#teamSearch').on('input', function () {
-    searchQuery = this.value.trim();
-    if (!searchQuery) {
-      closeResults();
-      selectedTeam = null;
-      dots.attr('fill', 'var(--secondary)').attr('fill-opacity', 0.52).attr('stroke', 'none').attr('r', 4.3);
-      renderTable();
-      return;
-    }
+  const closeResults = () => {
+    results.attr('hidden', true).html('');
+    searchInput.attr('aria-expanded', 'false');
+  };
 
-    const q = searchQuery.toLowerCase();
-    const matches = byName.filter(t => t.team_location.toLowerCase().includes(q));
+  function updateSearchResults(query) {
+    const matches = query
+      ? byName.filter(t => startsWithSearch(t.team_location, query))
+      : byName;
     if (!matches.length) {
-      results.attr('hidden', null).html('<li class="none">No matching team</li>');
+      results.attr('hidden', null).html('<li class="none" role="presentation">No matching team</li>');
     } else {
       results.attr('hidden', null)
         .selectAll('li')
-        .data(matches.slice(0, 12))
+        .data(matches)
         .join('li')
+        .attr('role', 'option')
         .html(d => `<span>${d.team_location}</span><em>${fmtSigned(d.home_advantage, 1, ' pp')}</em>`)
         .on('click', (e, d) => {
-          d3.select('#teamSearch').property('value', d.team_location);
+          searchInput.property('value', d.team_location);
           searchQuery = d.team_location;
           closeResults();
           selectTeam(d);
         });
     }
+    searchInput.attr('aria-expanded', 'true');
+    return matches;
+  }
 
+  function handleTeamSearch() {
+    searchQuery = this.value.trim();
+    if (!searchQuery) {
+      selectedTeam = null;
+      dots
+        .attr('fill', t => t.team_color)
+        .attr('fill-opacity', 1)
+        .attr('stroke', 'none')
+        .attr('stroke-width', 0)
+        .attr('r', 4.3);
+      renderTable();
+    }
+
+    const matches = updateSearchResults(searchQuery);
     dots
-      .attr('fill', t => (matches.includes(t) ? 'var(--accent)' : 'var(--secondary)'))
-      .attr('fill-opacity', t => (matches.includes(t) ? 0.95 : 0.12))
-      .attr('r', t => (matches.includes(t) ? 6 : 4.3));
+      .attr('fill', t => t.team_color)
+      .attr('fill-opacity', 1)
+      .attr('stroke', 'none')
+      .attr('stroke-width', 0)
+      .attr('r', t => (searchQuery && matches.includes(t) ? 6 : 4.3));
 
-    if (matches.length === 1) selectTeam(matches[0]);
+    if (searchQuery && matches.length === 1) selectTeam(matches[0]);
     else renderTable();
+  }
+
+  searchInput.on('input', handleTeamSearch).on('search', handleTeamSearch);
+
+  searchInput.on('focus', function () {
+    if (!searchQuery) updateSearchResults('');
   });
 
-  d3.select('#teamSearch').on('keydown', function (e) {
+  searchInput.on('keydown', function (e) {
     if (e.key === 'Escape') closeResults();
     if (e.key === 'Enter') {
       const first = results.select('li:not(.none)').datum();

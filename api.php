@@ -1,264 +1,414 @@
 <?php
-// Force strict error reporting
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
 header('Access-Control-Allow-Origin: *');
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
-function formatRestBucket(string $label, array $d): array {
-    $g = $d['games'];
+function forEachCsvRow(string $fileName, array $requiredColumns, callable $visit): void {
+    $path = __DIR__ . DIRECTORY_SEPARATOR . $fileName;
+    if (!is_file($path) || !is_readable($path)) {
+        throw new RuntimeException('Required data file is missing or unreadable: ' . $fileName);
+    }
+
+    $handle = fopen($path, 'r');
+    if ($handle === false) {
+        throw new RuntimeException('Could not open required data file: ' . $fileName);
+    }
+
+    try {
+        $header = fgetcsv($handle, 0, ',', '"', '\\');
+        if ($header === false) {
+            throw new RuntimeException('Data file is empty: ' . $fileName);
+        }
+
+        $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', $header[0]);
+        $header = array_map('trim', $header);
+        $missingColumns = array_diff($requiredColumns, $header);
+        if ($missingColumns) {
+            throw new RuntimeException(
+                'Data file ' . $fileName . ' is missing columns: ' . implode(', ', $missingColumns)
+            );
+        }
+
+        $rowNumber = 1;
+        while (($values = fgetcsv($handle, 0, ',', '"', '\\')) !== false) {
+            $rowNumber++;
+            if ($values === [null]) {
+                continue;
+            }
+            if (count($values) !== count($header)) {
+                throw new RuntimeException('Malformed CSV row in ' . $fileName . ' at row ' . $rowNumber);
+            }
+            $visit(array_combine($header, $values));
+        }
+    } finally {
+        fclose($handle);
+    }
+}
+
+function csvNumber($value): float {
+    return $value === null || trim((string)$value) === '' ? 0.0 : (float)$value;
+}
+
+function isUsableGame(array $row): bool {
+    $season = (int)$row['season'];
+    return $season >= 2017
+        && $season <= 2026
+        && !(csvNumber($row['team_score']) === 0.0 && csvNumber($row['opponent_score']) === 0.0);
+}
+
+function emptyStatsBucket(): array {
     return [
-        'rest_group' => $label,
-        'games' => $g,
-        'win_pct' => $g > 0 ? round(($d['wins'] / $g) * 100, 1) : 0,
-        'avg_margin' => $g > 0 ? round($d['margin'] / $g, 1) : 0,
-        'avg_fg_pct' => $g > 0 ? round($d['fg'] / $g, 1) : 0,
-        'avg_turnovers' => $g > 0 ? round($d['to'] / $g, 1) : 0,
+        'games' => 0,
+        'wins' => 0,
+        'margin' => 0.0,
+        'fg' => 0.0,
+        'to' => 0.0,
+        'points' => 0.0,
+        'opponent_points' => 0.0,
     ];
 }
 
+function addGameToBucket(array &$bucket, array $row): void {
+    $score = csvNumber($row['team_score']);
+    $opponentScore = csvNumber($row['opponent_score']);
+    $bucket['games']++;
+    $bucket['wins'] += $score > $opponentScore ? 1 : 0;
+    $bucket['margin'] += $score - $opponentScore;
+    $bucket['fg'] += csvNumber($row['fg_pct']);
+    $bucket['to'] += csvNumber($row['turnovers']);
+    $bucket['points'] += $score;
+    $bucket['opponent_points'] += $opponentScore;
+}
+
+function formatRestBucket(string $label, array $stats): array {
+    $games = $stats['games'];
+    return [
+        'rest_group' => $label,
+        'games' => $games,
+        'win_pct' => $games > 0 ? round(($stats['wins'] / $games) * 100, 1) : 0,
+        'avg_margin' => $games > 0 ? round($stats['margin'] / $games, 1) : 0,
+        'avg_fg_pct' => $games > 0 ? round($stats['fg'] / $games, 1) : 0,
+        'avg_turnovers' => $games > 0 ? round($stats['to'] / $games, 1) : 0,
+    ];
+}
+
+function readTeamNames(): array {
+    $names = [];
+    forEachCsvRow('cleaned_teams.csv', ['team_id', 'team_name'], function (array $row) use (&$names): void {
+        $names[(string)$row['team_id']] = $row['team_name'];
+    });
+    return $names;
+}
+
+function readTeamColors(): array {
+    $colors = [];
+    forEachCsvRow(
+        'colors.csv',
+        ['team_id', 'primary_color_hex'],
+        function (array $row) use (&$colors): void {
+            $id = (string)$row['team_id'];
+            $color = trim($row['primary_color_hex']);
+            if (!preg_match('/^#[0-9A-Fa-f]{6}$/', $color)) {
+                throw new RuntimeException('Invalid primary color in colors.csv for team ID ' . $id);
+            }
+            if (isset($colors[$id])) {
+                throw new RuntimeException('Duplicate team ID in colors.csv: ' . $id);
+            }
+            $colors[$id] = $color;
+        }
+    );
+    return $colors;
+}
+
+function readTeamStats(): array {
+    $teams = [];
+    forEachCsvRow(
+        'cleaned_team_box.csv',
+        ['season', 'team_id', 'team_name', 'home_away', 'team_score', 'opponent_score', 'fg_pct', 'turnovers'],
+        function (array $row) use (&$teams): void {
+            if (!isUsableGame($row)) {
+                return;
+            }
+
+            $id = (string)$row['team_id'];
+            if (!isset($teams[$id])) {
+                $teams[$id] = [
+                    'team_name' => $row['team_name'],
+                    'home_games' => 0,
+                    'away_games' => 0,
+                    'home_wins' => 0,
+                    'away_wins' => 0,
+                    'home_margin' => 0.0,
+                    'away_margin' => 0.0,
+                    'total_games' => 0,
+                    'wins' => 0,
+                    'fg' => 0.0,
+                ];
+            }
+
+            $teamScore = csvNumber($row['team_score']);
+            $opponentScore = csvNumber($row['opponent_score']);
+            $win = $teamScore > $opponentScore ? 1 : 0;
+            $margin = $teamScore - $opponentScore;
+            $teams[$id]['total_games']++;
+            $teams[$id]['wins'] += $win;
+            $teams[$id]['fg'] += csvNumber($row['fg_pct']);
+
+            $venue = strtolower(trim($row['home_away']));
+            if ($venue === 'home') {
+                $teams[$id]['home_games']++;
+                $teams[$id]['home_wins'] += $win;
+                $teams[$id]['home_margin'] += $margin;
+            } elseif ($venue === 'away') {
+                $teams[$id]['away_games']++;
+                $teams[$id]['away_wins'] += $win;
+                $teams[$id]['away_margin'] += $margin;
+            }
+        }
+    );
+    return $teams;
+}
+
+function teamLabel(string $id, array $stats, array $teamNames): string {
+    return isset($teamNames[$id]) ? $teamNames[$id] : $stats['team_name'];
+}
+
 try {
-    require_once __DIR__ . '/db.php';
-
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
     $endpoint = isset($_GET['endpoint']) ? $_GET['endpoint'] : (isset($_GET['q']) ? $_GET['q'] : '');
+    $response = [];
 
     if ($endpoint === 'line-chart' || $endpoint === 'seasons') {
-        $stmt = $pdo->query("
-            SELECT
-                season,
-                LOWER(TRIM(team_home_away)) AS team_home_away,
-                COUNT(*) AS games,
-                COALESCE(ROUND(100 * AVG(CASE WHEN team_score > opponent_team_score THEN 1 ELSE 0 END), 1), 0) AS win_pct,
-                COALESCE(ROUND(AVG(CAST(team_score AS DECIMAL(10, 2)) - CAST(opponent_team_score AS DECIMAL(10, 2))), 1), 0) AS avg_margin,
-                COALESCE(ROUND(AVG(CAST(team_score AS DECIMAL(10, 2))), 1), 0) AS avg_pts,
-                COALESCE(ROUND(AVG(CAST(opponent_team_score AS DECIMAL(10, 2))), 1), 0) AS opp_pts,
-                COALESCE(ROUND(AVG(NULLIF(field_goal_pct, '')), 1), 0) AS avg_fg_pct,
-                COALESCE(ROUND(AVG(NULLIF(turnovers, '')), 1), 0) AS avg_turnovers
-            FROM Raw_Teams_data
-            WHERE season >= 2017 AND season <= 2026
-              AND season_type = 2
-              AND NOT (team_score = 0 AND opponent_team_score = 0)
-            GROUP BY season, LOWER(TRIM(team_home_away))
-            ORDER BY season, LOWER(TRIM(team_home_away))
-        ");
-        echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
-    }
-    elseif ($endpoint === 'beeswarm' || $endpoint === 'teams') {
-        $stmt = $pdo->query("
-            SELECT
-                r.team_short_display_name AS team_location,
-                ROUND(100 * AVG(CASE WHEN LOWER(TRIM(r.team_home_away)) = 'home' THEN CASE WHEN r.team_score > r.opponent_team_score THEN 1 ELSE 0 END END), 1) AS home_win_pct,
-                ROUND(100 * AVG(CASE WHEN LOWER(TRIM(r.team_home_away)) = 'away' THEN CASE WHEN r.team_score > r.opponent_team_score THEN 1 ELSE 0 END END), 1) AS away_win_pct,
-                COALESCE(ROUND(100 * AVG(CASE WHEN r.team_score > r.opponent_team_score THEN 1 ELSE 0 END), 1), 0) AS overall_win_pct,
-                SUM(LOWER(TRIM(r.team_home_away)) = 'home') AS home_games,
-                SUM(LOWER(TRIM(r.team_home_away)) = 'away') AS away_games,
-                COUNT(*) AS total_games,
-                ROUND(100 * (AVG(CASE WHEN LOWER(TRIM(r.team_home_away)) = 'home' THEN CASE WHEN r.team_score > r.opponent_team_score THEN 1 ELSE 0 END END) - AVG(CASE WHEN LOWER(TRIM(r.team_home_away)) = 'away' THEN CASE WHEN r.team_score > r.opponent_team_score THEN 1 ELSE 0 END END)), 1) AS home_advantage,
-                COALESCE(ROUND(AVG(CASE WHEN LOWER(TRIM(r.team_home_away)) = 'home' THEN CAST(r.team_score AS DECIMAL(10, 2)) - CAST(r.opponent_team_score AS DECIMAL(10, 2)) END), 1), 0) AS avg_home_margin,
-                COALESCE(ROUND(AVG(CASE WHEN LOWER(TRIM(r.team_home_away)) = 'away' THEN CAST(r.team_score AS DECIMAL(10, 2)) - CAST(r.opponent_team_score AS DECIMAL(10, 2)) END), 1), 0) AS avg_away_margin,
-                COALESCE(ROUND(AVG(NULLIF(r.field_goal_pct, '')), 1), 0) AS avg_fg_pct,
-                MAX(r.team_color) AS team_color
-            FROM Raw_Teams_data r
-            WHERE r.season >= 2017 AND r.season <= 2026
-              AND r.season_type = 2
-              AND NOT (r.team_score = 0 AND r.opponent_team_score = 0)
-            GROUP BY r.team_short_display_name
-            HAVING home_games >= 20 AND away_games >= 20
-            ORDER BY home_advantage
-        ");
-        echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
-    }
-    elseif ($endpoint === 'rest' || $endpoint === 'restvenue' || $endpoint === 'rest-detail') {
-        // Compute rest only between consecutive games for the same team within the same season
-        $stmt = $pdo->query("
-            SELECT
-                season,
-                team_uid,
-                DATE(game_date) AS game_date,
-                team_score,
-                opponent_team_score,
-                field_goal_pct,
-                turnovers,
-                LOWER(TRIM(team_home_away)) AS team_home_away
-            FROM Raw_Teams_data
-            WHERE season >= 2017 AND season <= 2026
-              AND season_type = 2
-              AND NOT (team_score = 0 AND opponent_team_score = 0)
-            ORDER BY team_uid ASC, game_date ASC
-        ");
-
-        $emptyBucket = ['games' => 0, 'wins' => 0, 'margin' => 0.0, 'fg' => 0.0, 'to' => 0.0];
-        $rest_stats = [
-            'Consecutive day' => $emptyBucket,
-            '1 day off'       => $emptyBucket,
-            '2+ days off'     => $emptyBucket,
-        ];
-        $detail_stats = [
-            '0 days (Back-to-back)' => $emptyBucket,
-            '1 day off'             => $emptyBucket,
-            '2-3 days off'          => $emptyBucket,
-            '4+ days off'           => $emptyBucket,
-        ];
-        $venue_stats = [
-            'home' => [
-                'Consecutive day' => ['games' => 0, 'wins' => 0, 'margin' => 0.0],
-                '1 day off'       => ['games' => 0, 'wins' => 0, 'margin' => 0.0],
-                '2+ days off'     => ['games' => 0, 'wins' => 0, 'margin' => 0.0],
-            ],
-            'away' => [
-                'Consecutive day' => ['games' => 0, 'wins' => 0, 'margin' => 0.0],
-                '1 day off'       => ['games' => 0, 'wins' => 0, 'margin' => 0.0],
-                '2+ days off'     => ['games' => 0, 'wins' => 0, 'margin' => 0.0],
-            ],
-        ];
-
-        $prev_team = '';
-        $prev_season = null;
-        $prev_date = '';
-
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $curr_team = $row['team_uid'];
-            $curr_season = (int)$row['season'];
-            $curr_date = $row['game_date'];
-
-            $curr_ts = $curr_date ? strtotime($curr_date) : false;
-            $prev_ts = $prev_date ? strtotime($prev_date) : false;
-
-            if ($curr_team === $prev_team && $curr_season === $prev_season && $curr_ts !== false && $prev_ts !== false) {
-                $days_diff = (int)round(($curr_ts - $prev_ts) / 86400);
-                if ($days_diff >= 0) {
-                    if ($days_diff <= 1) {
-                        $cat = 'Consecutive day';
-                        $detailCat = '0 days (Back-to-back)';
-                    } elseif ($days_diff === 2) {
-                        $cat = '1 day off';
-                        $detailCat = '1 day off';
-                    } elseif ($days_diff <= 4) {
-                        $cat = '2+ days off';
-                        $detailCat = '2-3 days off';
-                    } else {
-                        $cat = '2+ days off';
-                        $detailCat = '4+ days off';
-                    }
-
-                    $win = ((float)$row['team_score'] > (float)$row['opponent_team_score']) ? 1 : 0;
-                    $margin = (float)$row['team_score'] - (float)$row['opponent_team_score'];
-                    $fg = (float)$row['field_goal_pct'];
-                    $to = (float)$row['turnovers'];
-                    $loc = $row['team_home_away'];
-
-                    $rest_stats[$cat]['games']++;
-                    $rest_stats[$cat]['wins'] += $win;
-                    $rest_stats[$cat]['margin'] += $margin;
-                    $rest_stats[$cat]['fg'] += $fg;
-                    $rest_stats[$cat]['to'] += $to;
-
-                    $detail_stats[$detailCat]['games']++;
-                    $detail_stats[$detailCat]['wins'] += $win;
-                    $detail_stats[$detailCat]['margin'] += $margin;
-                    $detail_stats[$detailCat]['fg'] += $fg;
-                    $detail_stats[$detailCat]['to'] += $to;
-
-                    if (isset($venue_stats[$loc])) {
-                        $venue_stats[$loc][$cat]['games']++;
-                        $venue_stats[$loc][$cat]['wins'] += $win;
-                        $venue_stats[$loc][$cat]['margin'] += $margin;
-                    }
+        $groups = [];
+        forEachCsvRow(
+            'cleaned_team_box.csv',
+            ['season', 'home_away', 'team_score', 'opponent_score', 'fg_pct', 'turnovers'],
+            function (array $row) use (&$groups): void {
+                if (!isUsableGame($row)) {
+                    return;
                 }
+                $venue = strtolower(trim($row['home_away']));
+                if ($venue !== 'home' && $venue !== 'away') {
+                    return;
+                }
+                $season = (int)$row['season'];
+                $key = $season . '|' . $venue;
+                if (!isset($groups[$key])) {
+                    $groups[$key] = ['season' => $season, 'team_home_away' => $venue] + emptyStatsBucket();
+                }
+                addGameToBucket($groups[$key], $row);
             }
+        );
 
-            $prev_team = $curr_team;
-            $prev_season = $curr_season;
-            $prev_date = $curr_date;
+        $response = array_values($groups);
+        usort($response, function (array $a, array $b): int {
+            return $a['season'] === $b['season']
+                ? strcmp($a['team_home_away'], $b['team_home_away'])
+                : $a['season'] <=> $b['season'];
+        });
+        foreach ($response as &$group) {
+            $games = $group['games'];
+            $group['win_pct'] = $games > 0 ? round(($group['wins'] / $games) * 100, 1) : 0;
+            $group['avg_margin'] = $games > 0 ? round($group['margin'] / $games, 1) : 0;
+            $group['avg_pts'] = $games > 0 ? round($group['points'] / $games, 1) : 0;
+            $group['opp_pts'] = $games > 0 ? round($group['opponent_points'] / $games, 1) : 0;
+            $group['avg_fg_pct'] = $games > 0 ? round($group['fg'] / $games, 1) : 0;
+            $group['avg_turnovers'] = $games > 0 ? round($group['to'] / $games, 1) : 0;
+            unset($group['wins'], $group['margin'], $group['fg'], $group['to'], $group['points'], $group['opponent_points']);
+        }
+        unset($group);
+    } elseif ($endpoint === 'beeswarm' || $endpoint === 'teams') {
+        $teamNames = readTeamNames();
+        $teamColors = readTeamColors();
+        $teams = readTeamStats();
+        foreach ($teams as $id => $stats) {
+            if (
+                !isset($teamNames[$id])
+                || !isset($teamColors[$id])
+                || $stats['home_games'] < 20
+                || $stats['away_games'] < 20
+            ) {
+                continue;
+            }
+            $homePct = ($stats['home_wins'] / $stats['home_games']) * 100;
+            $awayPct = ($stats['away_wins'] / $stats['away_games']) * 100;
+            $response[] = [
+                'team_location' => teamLabel($id, $stats, $teamNames),
+                'home_win_pct' => round($homePct, 1),
+                'away_win_pct' => round($awayPct, 1),
+                'overall_win_pct' => round(($stats['wins'] / $stats['total_games']) * 100, 1),
+                'home_games' => $stats['home_games'],
+                'away_games' => $stats['away_games'],
+                'total_games' => $stats['total_games'],
+                'home_advantage' => round($homePct - $awayPct, 1),
+                'avg_home_margin' => round($stats['home_margin'] / $stats['home_games'], 1),
+                'avg_away_margin' => round($stats['away_margin'] / $stats['away_games'], 1),
+                'avg_fg_pct' => round($stats['fg'] / $stats['total_games'], 1),
+                'team_color' => $teamColors[$id],
+            ];
+        }
+        usort($response, function (array $a, array $b): int {
+            return $a['home_advantage'] <=> $b['home_advantage'];
+        });
+    } elseif ($endpoint === 'rest' || $endpoint === 'restvenue' || $endpoint === 'rest-detail') {
+        $tier3Labels = [
+            '0 days (Back-to-back)' => 'Consecutive day',
+            '1 day off' => '1 day off',
+            '2+ days off' => '2+ days off',
+        ];
+        $tier4Labels = [
+            '0 days' => '0 days (Back-to-back)',
+            '1 day' => '1 day off',
+            '2-3 days' => '2-3 days off',
+            '4+ days' => '4+ days off',
+        ];
+        $restStats = [];
+        $detailStats = [];
+        $venueStats = [];
+        foreach ($tier3Labels as $label) {
+            $restStats[$label] = emptyStatsBucket();
+            foreach (['home', 'away'] as $venue) {
+                $venueStats[$venue][$label] = emptyStatsBucket();
+            }
+        }
+        foreach ($tier4Labels as $label) {
+            $detailStats[$label] = emptyStatsBucket();
         }
 
-        $response = [];
-        $order = ['Consecutive day', '1 day off', '2+ days off'];
+        forEachCsvRow(
+            'cleaned_team_box.csv',
+            ['season', 'home_away', 'team_score', 'opponent_score', 'fg_pct', 'turnovers', 'rest_tier_3', 'rest_tier_4'],
+            function (array $row) use (&$restStats, &$detailStats, &$venueStats, $tier3Labels, $tier4Labels): void {
+                if (!isUsableGame($row)) {
+                    return;
+                }
+                $tier3 = trim($row['rest_tier_3']);
+                $tier4 = trim($row['rest_tier_4']);
+                $venue = strtolower(trim($row['home_away']));
+                if (isset($tier3Labels[$tier3])) {
+                    addGameToBucket($restStats[$tier3Labels[$tier3]], $row);
+                    if (isset($venueStats[$venue][$tier3Labels[$tier3]])) {
+                        addGameToBucket($venueStats[$venue][$tier3Labels[$tier3]], $row);
+                    }
+                }
+                if (isset($tier4Labels[$tier4])) {
+                    addGameToBucket($detailStats[$tier4Labels[$tier4]], $row);
+                }
+            }
+        );
 
         if ($endpoint === 'rest') {
-            foreach ($order as $cat) {
-                $response[] = formatRestBucket($cat, $rest_stats[$cat]);
+            foreach ($tier3Labels as $label) {
+                $response[] = formatRestBucket($label, $restStats[$label]);
             }
         } elseif ($endpoint === 'rest-detail') {
-            foreach (array_keys($detail_stats) as $cat) {
-                $response[] = formatRestBucket($cat, $detail_stats[$cat]);
+            foreach ($tier4Labels as $label) {
+                $response[] = formatRestBucket($label, $detailStats[$label]);
             }
         } else {
-            foreach (['home', 'away'] as $loc) {
-                foreach ($order as $cat) {
-                    $d = $venue_stats[$loc][$cat];
-                    $g = $d['games'];
+            foreach (['home', 'away'] as $venue) {
+                foreach ($tier3Labels as $label) {
+                    $stats = $venueStats[$venue][$label];
+                    $games = $stats['games'];
                     $response[] = [
-                        'team_home_away' => $loc,
-                        'rest_group' => $cat,
-                        'games' => $g,
-                        'win_pct' => $g > 0 ? round(($d['wins'] / $g) * 100, 1) : 0,
-                        'avg_margin' => $g > 0 ? round($d['margin'] / $g, 1) : 0,
+                        'team_home_away' => $venue,
+                        'rest_group' => $label,
+                        'games' => $games,
+                        'win_pct' => $games > 0 ? round(($stats['wins'] / $games) * 100, 1) : 0,
+                        'avg_margin' => $games > 0 ? round($stats['margin'] / $games, 1) : 0,
                     ];
                 }
             }
         }
+    } elseif ($endpoint === 'home-tables') {
+        $teamNames = readTeamNames();
+        $teams = readTeamStats();
+        $overall = [];
+        $bySeason = [];
+        forEachCsvRow(
+            'cleaned_team_box.csv',
+            ['season', 'home_away', 'team_score', 'opponent_score', 'fg_pct', 'turnovers'],
+            function (array $row) use (&$overall, &$bySeason): void {
+                if (!isUsableGame($row)) {
+                    return;
+                }
+                $venue = strtolower(trim($row['home_away']));
+                if ($venue !== 'home' && $venue !== 'away') {
+                    return;
+                }
+                if (!isset($overall[$venue])) {
+                    $overall[$venue] = emptyStatsBucket();
+                }
+                addGameToBucket($overall[$venue], $row);
+                if ($venue === 'home') {
+                    $season = (int)$row['season'];
+                    if (!isset($bySeason[$season])) {
+                        $bySeason[$season] = emptyStatsBucket();
+                    }
+                    addGameToBucket($bySeason[$season], $row);
+                }
+            }
+        );
 
-        echo json_encode($response);
-    }
-    elseif ($endpoint === 'home-tables') {
-        $filters = "
-            FROM Raw_Teams_data
-            WHERE season >= 2017 AND season <= 2026
-              AND season_type = 2
-              AND NOT (team_score = 0 AND opponent_team_score = 0)
-        ";
-
-        $overall = $pdo->query("
-            SELECT LOWER(TRIM(team_home_away)) AS team_home_away,
-                   COUNT(*) AS total_games,
-                   ROUND(100 * AVG(CASE WHEN team_score > opponent_team_score THEN 1 ELSE 0 END), 1) AS win_rate_pct,
-                   ROUND(AVG(team_score - opponent_team_score), 1) AS avg_scoring_margin
-            $filters
-            GROUP BY LOWER(TRIM(team_home_away))
-            ORDER BY LOWER(TRIM(team_home_away))
-        ")->fetchAll(PDO::FETCH_ASSOC);
-
-        $bySeason = $pdo->query("
-            SELECT season,
-                   COALESCE(ROUND(100 * AVG(CASE WHEN team_score > opponent_team_score THEN 1 ELSE 0 END), 1), 0) AS home_win_pct,
-                   COALESCE(ROUND(AVG(CAST(team_score AS DECIMAL(10, 2)) - CAST(opponent_team_score AS DECIMAL(10, 2))), 1), 0) AS avg_home_margin
-            $filters AND LOWER(TRIM(team_home_away)) = 'home'
-            GROUP BY season
-            ORDER BY season
-        ")->fetchAll(PDO::FETCH_ASSOC);
-
-        $byTeam = $pdo->query("
-            SELECT team_short_display_name,
-                   SUM(CASE WHEN LOWER(TRIM(team_home_away)) = 'home' THEN 1 ELSE 0 END) AS home_games,
-                   SUM(CASE WHEN LOWER(TRIM(team_home_away)) = 'away' THEN 1 ELSE 0 END) AS away_games,
-                   ROUND(100 * AVG(CASE WHEN LOWER(TRIM(team_home_away)) = 'home' THEN
-                       CASE WHEN team_score > opponent_team_score THEN 1 ELSE 0 END END), 1) AS home_win_pct,
-                   ROUND(100 * AVG(CASE WHEN LOWER(TRIM(team_home_away)) = 'away' THEN
-                       CASE WHEN team_score > opponent_team_score THEN 1 ELSE 0 END END), 1) AS away_win_pct,
-                   ROUND(100 * (AVG(CASE WHEN LOWER(TRIM(team_home_away)) = 'home' THEN
-                       CASE WHEN team_score > opponent_team_score THEN 1 ELSE 0 END END) -
-                       AVG(CASE WHEN LOWER(TRIM(team_home_away)) = 'away' THEN
-                       CASE WHEN team_score > opponent_team_score THEN 1 ELSE 0 END END)), 1) AS pct_diff
-            $filters
-            GROUP BY team_short_display_name
-            HAVING home_games >= 20 AND away_games >= 20
-            ORDER BY pct_diff DESC
-        ")->fetchAll(PDO::FETCH_ASSOC);
-
-        echo json_encode([
-            'overall' => $overall,
-            'by_season' => $bySeason,
-            'by_team' => $byTeam,
-        ]);
+        $overallRows = [];
+        foreach ($overall as $venue => $stats) {
+            $games = $stats['games'];
+            $overallRows[] = [
+                'team_home_away' => $venue,
+                'total_games' => $games,
+                'win_rate_pct' => round(($stats['wins'] / $games) * 100, 1),
+                'avg_scoring_margin' => round($stats['margin'] / $games, 1),
+            ];
+        }
+        $bySeasonRows = [];
+        ksort($bySeason);
+        foreach ($bySeason as $season => $stats) {
+            $games = $stats['games'];
+            $bySeasonRows[] = [
+                'season' => $season,
+                'home_win_pct' => round(($stats['wins'] / $games) * 100, 1),
+                'avg_home_margin' => round($stats['margin'] / $games, 1),
+            ];
+        }
+        $byTeamRows = [];
+        foreach ($teams as $id => $stats) {
+            if (
+                !isset($teamNames[$id])
+                || $stats['home_games'] < 20
+                || $stats['away_games'] < 20
+            ) {
+                continue;
+            }
+            $homePct = ($stats['home_wins'] / $stats['home_games']) * 100;
+            $awayPct = ($stats['away_wins'] / $stats['away_games']) * 100;
+            $byTeamRows[] = [
+                'team_short_display_name' => teamLabel($id, $stats, $teamNames),
+                'home_games' => $stats['home_games'],
+                'away_games' => $stats['away_games'],
+                'home_win_pct' => round($homePct, 1),
+                'away_win_pct' => round($awayPct, 1),
+                'pct_diff' => round($homePct - $awayPct, 1),
+            ];
+        }
+        usort($byTeamRows, function (array $a, array $b): int {
+            return $b['pct_diff'] <=> $a['pct_diff'];
+        });
+        $response = [
+            'overall' => $overallRows,
+            'by_season' => $bySeasonRows,
+            'by_team' => $byTeamRows,
+        ];
     } else {
-        echo json_encode(['error' => 'Invalid endpoint']);
+        $response = ['error' => 'Invalid endpoint'];
     }
 
-} catch (Exception $e) {
+    $json = json_encode($response);
+    if ($json === false) {
+        throw new RuntimeException('Could not encode the API response as JSON.');
+    }
+    echo $json;
+} catch (Throwable $e) {
     http_response_code(500);
     echo json_encode([
         'error' => 'Backend Execution Failed',

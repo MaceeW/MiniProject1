@@ -1,0 +1,363 @@
+team_id,team_name,conference_name,conference_short_name,conference_id
+2000,Abilene Christian Wildcats,United Athletic Conference,UAC,30
+2005,Air Force Falcons,Mountain West Conference,Mountain West,44
+2006,Akron Zips,Mid-American Conference,MAC,14
+2010,Alabama A&M Bulldogs,Southwestern Athletic Conference,SWAC,26
+333,Alabama Crimson Tide,Southeastern Conference,SEC,23
+2011,Alabama State Lady Hornets,Southwestern Athletic Conference,SWAC,26
+2016,Alcorn State Lady Braves,Southwestern Athletic Conference,SWAC,26
+44,American University Eagles,Patriot League,Patriot,22
+2026,App State Mountaineers,Sun Belt Conference,Sun Belt,27
+9,Arizona State Sun Devils,Big 12 Conference,Big 12,8
+12,Arizona Wildcats,Big 12 Conference,Big 12,8
+8,Arkansas Razorbacks,Southeastern Conference,SEC,23
+2032,Arkansas State Red Wolves,Sun Belt Conference,Sun Belt,27
+2029,Arkansas-Pine Bluff Golden Lions,Southwestern Athletic Conference,SWAC,26
+349,Army Black Knights,Patriot League,Patriot,22
+2,Auburn Tigers,Southeastern Conference,SEC,23
+2046,Austin Peay Governors,United Athletic Conference,UAC,30
+252,BYU Cougars,Big 12 Conference,Big 12,8
+2050,Ball State Cardinals,Mid-American Conference,MAC,14
+239,Baylor Bears,Big 12 Conference,Big 12,8
+91,Bellarmine Knights,Atlantic Sun Conference,Atlantic Sun,46
+2057,Belmont Bruins,Missouri Valley Conference,MVC,18
+2065,Bethune-Cookman Wildcats,Southwestern Athletic Conference,SWAC,26
+2066,Binghamton Bearcats,America East Conference,Am. East,1
+68,Boise State Broncos,Pac-12 Conference,Pac-12,21
+103,Boston College Eagles,Atlantic Coast Conference,ACC,2
+104,Boston University Terriers,Patriot League,Patriot,22
+189,Bowling Green Falcons,Mid-American Conference,MAC,14
+71,Bradley Braves,Missouri Valley Conference,MVC,18
+225,Brown Bears,Ivy League,Ivy,12
+2803,Bryant Bulldogs,America East Conference,Am. East,1
+2083,Bucknell Bison,Patriot League,Patriot,22
+2084,Buffalo Bulls,Mid-American Conference,MAC,14
+2086,Butler Bulldogs,Big East Conference,Big East,4
+13,Cal Poly Mustangs,Big West Conference,Big West,9
+2934,Cal State Bakersfield Roadrunners,Big West Conference,Big West,9
+2239,Cal State Fullerton Titans,Big West Conference,Big West,9
+2463,Cal State Northridge Matadors,Big West Conference,Big West,9
+2856,California Baptist Lancers,Big West Conference,Big West,9
+25,California Golden Bears,Atlantic Coast Conference,ACC,2
+2097,Campbell Fighting Camels,Coastal Athletic Association,CAA,10
+2099,Canisius Golden Griffins,Metro Conference,Metro,13
+2110,Central Arkansas Sugar Bears,United Athletic Conference,UAC,30
+2115,Central Connecticut Blue Devils,Northeast Conference,NEC,19
+2117,Central Michigan Chippewas,Mid-American Conference,MAC,14
+232,Charleston Cougars,Coastal Athletic Association,CAA,10
+2127,Charleston Southern Buccaneers,Big South Conference,Big South,6
+2429,Charlotte 49ers,American Conference,American,62
+236,Chattanooga Mocs,Southern Conference,SoCon,24
+2130,Chicago State Cougars,Northeast Conference,NEC,19
+2132,Cincinnati Bearcats,Big 12 Conference,Big 12,8
+228,Clemson Tigers,Atlantic Coast Conference,ACC,2
+325,Cleveland State Vikings,Horizon League,Horizon,45
+324,Coastal Carolina Chanticleers,Sun Belt Conference,Sun Belt,27
+2142,Colgate Raiders,Patriot League,Patriot,22
+38,Colorado Buffaloes,Big 12 Conference,Big 12,8
+36,Colorado State Rams,Pac-12 Conference,Pac-12,21
+171,Columbia Lions,Ivy League,Ivy,12
+2154,Coppin State Eagles,Mid-Eastern Athletic Conference,MEAC,16
+172,Cornell Big Red,Ivy League,Ivy,12
+156,Creighton Bluejays,Big East Conference,Big East,4
+159,Dartmouth Big Green,Ivy League,Ivy,12
+2166,Davidson Wildcats,Atlantic 10 Conference,A-10,3
+2168,Dayton Flyers,Atlantic 10 Conference,A-10,3
+305,DePaul Blue Demons,Big East Conference,Big East,4
+48,Delaware Blue Hens,Conference USA,CUSA,11
+2169,Delaware State Hornets,Mid-Eastern Athletic Conference,MEAC,16
+2172,Denver Pioneers,West Coast Conference,WCC,29
+2174,Detroit Mercy Titans,Horizon League,Horizon,45
+2181,Drake Bulldogs,Missouri Valley Conference,MVC,18
+2182,Drexel Dragons,Coastal Athletic Association,CAA,10
+150,Duke Blue Devils,Atlantic Coast Conference,ACC,2
+2184,Duquesne Dukes,Atlantic 10 Conference,A-10,3
+151,East Carolina Pirates,American Conference,American,62
+2193,East Tennessee State Buccaneers,Southern Conference,SoCon,24
+2837,East Texas A&M Lions,Southland Conference,Southland,25
+2197,Eastern Illinois Panthers,Ohio Valley Conference,OVC,20
+2198,Eastern Kentucky Colonels,United Athletic Conference,UAC,30
+2199,Eastern Michigan Eagles,Mid-American Conference,MAC,14
+331,Eastern Washington Eagles,Big Sky Conference,Big Sky,5
+2210,Elon Phoenix,Coastal Athletic Association,CAA,10
+339,Evansville Purple Aces,Missouri Valley Conference,MVC,18
+2217,Fairfield Stags,Metro Conference,Metro,13
+161,Fairleigh Dickinson Knights,Northeast Conference,NEC,19
+50,Florida A&M Rattlers,Southwestern Athletic Conference,SWAC,26
+2226,Florida Atlantic Owls,American Conference,American,62
+57,Florida Gators,Southeastern Conference,SEC,23
+526,Florida Gulf Coast Eagles,Atlantic Sun Conference,Atlantic Sun,46
+2229,Florida International Panthers,Conference USA,CUSA,11
+52,Florida State Seminoles,Atlantic Coast Conference,ACC,2
+2230,Fordham Rams,Atlantic 10 Conference,A-10,3
+278,Fresno State Bulldogs,Pac-12 Conference,Pac-12,21
+231,Furman Paladins,Southern Conference,SoCon,24
+2241,Gardner-Webb Runnin' Bulldogs,Big South Conference,Big South,6
+2244,George Mason Patriots,Atlantic 10 Conference,A-10,3
+45,George Washington Revolutionaries,Atlantic 10 Conference,A-10,3
+46,Georgetown Hoyas,Big East Conference,Big East,4
+61,Georgia Lady Bulldogs,Southeastern Conference,SEC,23
+290,Georgia Southern Eagles,Sun Belt Conference,Sun Belt,27
+2247,Georgia State Panthers,Sun Belt Conference,Sun Belt,27
+59,Georgia Tech Yellow Jackets,Atlantic Coast Conference,ACC,2
+2250,Gonzaga Bulldogs,Pac-12 Conference,Pac-12,21
+2755,Grambling Lady Tigers,Southwestern Athletic Conference,SWAC,26
+2253,Grand Canyon Lopes,Mountain West Conference,Mountain West,44
+2739,Green Bay Phoenix,Horizon League,Horizon,45
+2261,Hampton Lady Pirates,Coastal Athletic Association,CAA,10
+108,Harvard Crimson,Ivy League,Ivy,12
+62,Hawai'i Rainbow Wahine,Mountain West Conference,Mountain West,44
+2272,High Point Panthers,Big South Conference,Big South,6
+2275,Hofstra Pride,Coastal Athletic Association,CAA,10
+107,Holy Cross Crusaders,Patriot League,Patriot,22
+2277,Houston Christian Huskies,Southland Conference,Southland,25
+248,Houston Cougars,Big 12 Conference,Big 12,8
+47,Howard Bison,Mid-Eastern Athletic Conference,MEAC,16
+85,IU Indianapolis Jaguars,Horizon League,Horizon,45
+304,Idaho State Bengals,Big Sky Conference,Big Sky,5
+70,Idaho Vandals,Big Sky Conference,Big Sky,5
+356,Illinois Fighting Illini,Big Ten Conference,Big Ten,7
+2287,Illinois State Redbirds,Missouri Valley Conference,MVC,18
+2916,Incarnate Word Cardinals,Southland Conference,Southland,25
+84,Indiana Hoosiers,Big Ten Conference,Big Ten,7
+282,Indiana State Sycamores,Missouri Valley Conference,MVC,18
+314,Iona Gaels,Metro Conference,Metro,13
+2294,Iowa Hawkeyes,Big Ten Conference,Big Ten,7
+66,Iowa State Cyclones,Big 12 Conference,Big 12,8
+2296,Jackson State Lady Tigers,Southwestern Athletic Conference,SWAC,26
+294,Jacksonville Dolphins,Atlantic Sun Conference,Atlantic Sun,46
+55,Jacksonville State Gamecocks,Conference USA,CUSA,11
+256,James Madison Dukes,Sun Belt Conference,Sun Belt,27
+140,Kansas City Roos,Summit League,Summit,47
+2305,Kansas Jayhawks,Big 12 Conference,Big 12,8
+2306,Kansas State Wildcats,Big 12 Conference,Big 12,8
+338,Kennesaw State Owls,Conference USA,CUSA,11
+2309,Kent State Golden Flashes,Mid-American Conference,MAC,14
+96,Kentucky Wildcats,Southeastern Conference,SEC,23
+2443,LSU New Orleans Privateers,Southland Conference,Southland,25
+99,LSU Tigers,Southeastern Conference,SEC,23
+2325,La Salle Explorers,Atlantic 10 Conference,A-10,3
+322,Lafayette Leopards,Patriot League,Patriot,22
+2320,Lamar Cardinals,Southland Conference,Southland,25
+2330,Le Moyne Dolphins,Northeast Conference,NEC,19
+2329,Lehigh Mountain Hawks,Patriot League,Patriot,22
+2335,Liberty Flames,Conference USA,CUSA,11
+2815,Lindenwood Lions,Ohio Valley Conference,OVC,20
+288,Lipscomb Bisons,Atlantic Sun Conference,Atlantic Sun,46
+2031,Little Rock Trojans,United Athletic Conference,UAC,30
+299,Long Beach State Beach,Big West Conference,Big West,9
+112358,Long Island University Sharks,Northeast Conference,NEC,19
+2344,Longwood Lancers,Big South Conference,Big South,6
+309,Louisiana Ragin' Cajuns,Sun Belt Conference,Sun Belt,27
+2348,Louisiana Tech Lady Techsters,Sun Belt Conference,Sun Belt,27
+97,Louisville Cardinals,Atlantic Coast Conference,ACC,2
+2350,Loyola Chicago Ramblers,Atlantic 10 Conference,A-10,3
+2352,Loyola Maryland Greyhounds,Patriot League,Patriot,22
+2351,Loyola Marymount Lions,West Coast Conference,WCC,29
+311,Maine Black Bears,America East Conference,Am. East,1
+2363,Manhattan Jaspers,Metro Conference,Metro,13
+2368,Marist Red Foxes,Metro Conference,Metro,13
+269,Marquette Golden Eagles,Big East Conference,Big East,4
+276,Marshall Thundering Herd,Sun Belt Conference,Sun Belt,27
+2379,Maryland Eastern Shore Hawks,Mid-Eastern Athletic Conference,MEAC,16
+120,Maryland Terrapins,Big Ten Conference,Big Ten,7
+113,Massachusetts Minutewomen,Mid-American Conference,MAC,14
+2377,McNeese Cowgirls,Southland Conference,Southland,25
+235,Memphis Tigers,American Conference,American,62
+2382,Mercer Bears,Southern Conference,SoCon,24
+2771,Merrimack Warriors,Metro Conference,Metro,13
+193,Miami (OH) RedHawks,Mid-American Conference,MAC,14
+2390,Miami Hurricanes,Atlantic Coast Conference,ACC,2
+127,Michigan State Spartans,Big Ten Conference,Big Ten,7
+130,Michigan Wolverines,Big Ten Conference,Big Ten,7
+2393,Middle Tennessee Blue Raiders,Conference USA,CUSA,11
+270,Milwaukee Panthers,Horizon League,Horizon,45
+135,Minnesota Golden Gophers,Big Ten Conference,Big Ten,7
+344,Mississippi State Bulldogs,Southeastern Conference,SEC,23
+2400,Mississippi Valley State Devilettes,Southwestern Athletic Conference,SWAC,26
+2623,Missouri State Lady Bears,Conference USA,CUSA,11
+142,Missouri Tigers,Southeastern Conference,SEC,23
+2405,Monmouth Hawks,Coastal Athletic Association,CAA,10
+149,Montana Lady Griz,Big Sky Conference,Big Sky,5
+147,Montana State Bobcats,Big Sky Conference,Big Sky,5
+2413,Morehead State Eagles,Ohio Valley Conference,OVC,20
+2415,Morgan State Lady Bears,Mid-Eastern Athletic Conference,MEAC,16
+116,Mount St. Mary's Mountaineers,Metro Conference,Metro,13
+93,Murray State Racers,Missouri Valley Conference,MVC,18
+152,NC State Wolfpack,Atlantic Coast Conference,ACC,2
+2885,NJIT Highlanders,America East Conference,Am. East,1
+2426,Navy Midshipmen,Patriot League,Patriot,22
+158,Nebraska Cornhuskers,Big Ten Conference,Big Ten,7
+2440,Nevada Wolf Pack,Mountain West Conference,Mountain West,44
+160,New Hampshire Wildcats,America East Conference,Am. East,1
+2441,New Haven Chargers,Northeast Conference,NEC,19
+167,New Mexico Lobos,Mountain West Conference,Mountain West,44
+166,New Mexico State Aggies,Conference USA,CUSA,11
+315,Niagara Purple Eagles,Metro Conference,Metro,13
+2447,Nicholls Colonels,Southland Conference,Southland,25
+2450,Norfolk State Spartans,Mid-Eastern Athletic Conference,MEAC,16
+2453,North Alabama Lions,United Athletic Conference,UAC,30
+2448,North Carolina A&T Aggies,Coastal Athletic Association,CAA,10
+2428,North Carolina Central Eagles,Mid-Eastern Athletic Conference,MEAC,16
+153,North Carolina Tar Heels,Atlantic Coast Conference,ACC,2
+155,North Dakota Fighting Hawks,Summit League,Summit,47
+2449,North Dakota State Bison,Summit League,Summit,47
+2454,North Florida Ospreys,Atlantic Sun Conference,Atlantic Sun,46
+249,North Texas Mean Green,American Conference,American,62
+111,Northeastern Huskies,Coastal Athletic Association,CAA,10
+2464,Northern Arizona Lumberjacks,Big Sky Conference,Big Sky,5
+2458,Northern Colorado Bears,Big Sky Conference,Big Sky,5
+2459,Northern Illinois Huskies,Horizon League,Horizon,45
+2460,Northern Iowa Panthers,Missouri Valley Conference,MVC,18
+94,Northern Kentucky Norse,Horizon League,Horizon,45
+2466,Northwestern State Lady Demons,Southland Conference,Southland,25
+77,Northwestern Wildcats,Big Ten Conference,Big Ten,7
+87,Notre Dame Fighting Irish,Atlantic Coast Conference,ACC,2
+2473,Oakland Golden Grizzlies,Horizon League,Horizon,45
+195,Ohio Bobcats,Mid-American Conference,MAC,14
+194,Ohio State Buckeyes,Big Ten Conference,Big Ten,7
+201,Oklahoma Sooners,Southeastern Conference,SEC,23
+197,Oklahoma State Cowgirls,Big 12 Conference,Big 12,8
+295,Old Dominion Monarchs,Sun Belt Conference,Sun Belt,27
+145,Ole Miss Rebels,Southeastern Conference,SEC,23
+2437,Omaha Mavericks,Summit League,Summit,47
+198,Oral Roberts Golden Eagles,Summit League,Summit,47
+2483,Oregon Ducks,Big Ten Conference,Big Ten,7
+204,Oregon State Beavers,Pac-12 Conference,Pac-12,21
+279,Pacific Tigers,West Coast Conference,WCC,29
+213,Penn State Lady Lions,Big Ten Conference,Big Ten,7
+219,Pennsylvania Quakers,Ivy League,Ivy,12
+2492,Pepperdine Waves,West Coast Conference,WCC,29
+221,Pittsburgh Panthers,Atlantic Coast Conference,ACC,2
+2501,Portland Pilots,West Coast Conference,WCC,29
+2502,Portland State Vikings,Big Sky Conference,Big Sky,5
+2504,Prairie View A&M Lady Panthers,Southwestern Athletic Conference,SWAC,26
+2506,Presbyterian Blue Hose,Big South Conference,Big South,6
+163,Princeton Tigers,Ivy League,Ivy,12
+2507,Providence Friars,Big East Conference,Big East,4
+2509,Purdue Boilermakers,Big Ten Conference,Big Ten,7
+2870,Purdue Fort Wayne Mastodons,Horizon League,Horizon,45
+2511,Queens University Royals,Atlantic Sun Conference,Atlantic Sun,46
+2514,Quinnipiac Bobcats,Metro Conference,Metro,13
+2515,Radford Highlanders,Big South Conference,Big South,6
+227,Rhode Island Rams,Atlantic 10 Conference,A-10,3
+242,Rice Owls,American Conference,American,62
+257,Richmond Spiders,Atlantic 10 Conference,A-10,3
+2520,Rider Broncs,Metro Conference,Metro,13
+2523,Robert Morris Colonials,Horizon League,Horizon,45
+164,Rutgers Scarlet Knights,Big Ten Conference,Big Ten,7
+2545,SE Louisiana Lady Lions,Southland Conference,Southland,25
+2565,SIU Edwardsville Cougars,Ohio Valley Conference,OVC,20
+2567,SMU Mustangs,Atlantic Coast Conference,ACC,2
+16,Sacramento State Hornets,Big West Conference,Big West,9
+2529,Sacred Heart Pioneers,Metro Conference,Metro,13
+2603,Saint Joseph's Hawks,Atlantic 10 Conference,A-10,3
+139,Saint Louis Billikens,Atlantic 10 Conference,A-10,3
+2608,Saint Mary's Gaels,West Coast Conference,WCC,29
+2612,Saint Peter's Peacocks,Metro Conference,Metro,13
+2534,Sam Houston Bearkats,Conference USA,CUSA,11
+2535,Samford Bulldogs,Southern Conference,SoCon,24
+21,San Diego State Aztecs,Pac-12 Conference,Pac-12,21
+301,San Diego Toreros,West Coast Conference,WCC,29
+2539,San Francisco Dons,West Coast Conference,WCC,29
+23,San José State Spartans,Mountain West Conference,Mountain West,44
+2541,Santa Clara Broncos,West Coast Conference,WCC,29
+2547,Seattle U Redhawks,West Coast Conference,WCC,29
+2550,Seton Hall Pirates,Big East Conference,Big East,4
+2561,Siena Saints,Metro Conference,Metro,13
+6,South Alabama Jaguars,Sun Belt Conference,Sun Belt,27
+2579,South Carolina Gamecocks,Southeastern Conference,SEC,23
+2569,South Carolina State Lady Bulldogs,Mid-Eastern Athletic Conference,MEAC,16
+2908,South Carolina Upstate Spartans,Big South Conference,Big South,6
+233,South Dakota Coyotes,Summit League,Summit,47
+2571,South Dakota State Jackrabbits,Summit League,Summit,47
+58,South Florida Bulls,American Conference,American,62
+2546,Southeast Missouri State Redhawks,Ohio Valley Conference,OVC,20
+79,Southern Illinois Salukis,Missouri Valley Conference,MVC,18
+88,Southern Indiana Screaming Eagles,Ohio Valley Conference,OVC,20
+2582,Southern Jaguars,Southwestern Athletic Conference,SWAC,26
+2572,Southern Miss Lady Eagles,Sun Belt Conference,Sun Belt,27
+253,Southern Utah Thunderbirds,Big Sky Conference,Big Sky,5
+179,St. Bonaventure Bonnies,Atlantic 10 Conference,A-10,3
+2599,St. John's Red Storm,Big East Conference,Big East,4
+2900,St. Thomas Tommies,Summit League,Summit,47
+24,Stanford Cardinal,Atlantic Coast Conference,ACC,2
+2617,Stephen F. Austin Ladyjacks,Southland Conference,Southland,25
+56,Stetson Hatters,Atlantic Sun Conference,Atlantic Sun,46
+284,Stonehill Skyhawks,Northeast Conference,NEC,19
+2619,Stony Brook Seawolves,Coastal Athletic Association,CAA,10
+183,Syracuse Orange,Atlantic Coast Conference,ACC,2
+2628,TCU Horned Frogs,Big 12 Conference,Big 12,8
+2627,Tarleton State Texans,United Athletic Conference,UAC,30
+218,Temple Owls,American Conference,American,62
+2633,Tennessee Lady Volunteers,Southeastern Conference,SEC,23
+2634,Tennessee State Lady Tigers,Ohio Valley Conference,OVC,20
+2635,Tennessee Tech Golden Eagles,Southern Conference,SoCon,24
+245,Texas A&M Aggies,Southeastern Conference,SEC,23
+357,Texas A&M-Corpus Christi Islanders,Southland Conference,Southland,25
+251,Texas Longhorns,Southeastern Conference,SEC,23
+2640,Texas Southern Tigers,Southwestern Athletic Conference,SWAC,26
+326,Texas State Bobcats,Pac-12 Conference,Pac-12,21
+2641,Texas Tech Lady Raiders,Big 12 Conference,Big 12,8
+2649,Toledo Rockets,Mid-American Conference,MAC,14
+119,Towson Tigers,Coastal Athletic Association,CAA,10
+2653,Troy Trojans,Sun Belt Conference,Sun Belt,27
+2655,Tulane Green Wave,American Conference,American,62
+202,Tulsa Golden Hurricane,American Conference,American,62
+5,UAB Blazers,American Conference,American,62
+399,UAlbany Great Danes,America East Conference,Am. East,1
+302,UC Davis Aggies,Mountain West Conference,Mountain West,44
+300,UC Irvine Anteaters,Big West Conference,Big West,9
+27,UC Riverside Highlanders,Big West Conference,Big West,9
+28,UC San Diego Tritons,Big West Conference,Big West,9
+2540,UC Santa Barbara Gauchos,Big West Conference,Big West,9
+2116,UCF Knights,Big 12 Conference,Big 12,8
+26,UCLA Bruins,Big Ten Conference,Big Ten,7
+41,UConn Huskies,Big East Conference,Big East,4
+82,UIC Flames,Missouri Valley Conference,MVC,18
+2433,UL Monroe Warhawks,Sun Belt Conference,Sun Belt,27
+2378,UMBC Retrievers,America East Conference,Am. East,1
+2349,UMass Lowell River Hawks,America East Conference,Am. East,1
+2427,UNC Asheville Bulldogs,Big South Conference,Big South,6
+2430,UNC Greensboro Spartans,Southern Conference,SoCon,24
+350,UNC Wilmington Seahawks,Coastal Athletic Association,CAA,10
+2439,UNLV Lady Rebels,Mountain West Conference,Mountain West,44
+30,USC Trojans,Big Ten Conference,Big Ten,7
+250,UT Arlington Mavericks,United Athletic Conference,UAC,30
+2630,UT Martin Skyhawks,Ohio Valley Conference,OVC,20
+292,UT Rio Grande Valley Vaqueros,Southland Conference,Southland,25
+2638,UTEP Miners,Mountain West Conference,Mountain West,44
+2636,UTSA Roadrunners,American Conference,American,62
+328,Utah State Aggies,Pac-12 Conference,Pac-12,21
+3101,Utah Tech Trailblazers,Big Sky Conference,Big Sky,5
+254,Utah Utes,Big 12 Conference,Big 12,8
+3084,Utah Valley Wolverines,Big West Conference,Big West,9
+2670,VCU Rams,Atlantic 10 Conference,A-10,3
+2674,Valparaiso Beacons,Missouri Valley Conference,MVC,18
+238,Vanderbilt Commodores,Southeastern Conference,SEC,23
+261,Vermont Catamounts,America East Conference,Am. East,1
+222,Villanova Wildcats,Big East Conference,Big East,4
+258,Virginia Cavaliers,Atlantic Coast Conference,ACC,2
+259,Virginia Tech Hokies,Atlantic Coast Conference,ACC,2
+2681,Wagner Seahawks,Northeast Conference,NEC,19
+154,Wake Forest Demon Deacons,Atlantic Coast Conference,ACC,2
+264,Washington Huskies,Big Ten Conference,Big Ten,7
+265,Washington State Cougars,Pac-12 Conference,Pac-12,21
+2692,Weber State Wildcats,Big Sky Conference,Big Sky,5
+2697,West Florida Argonauts,Atlantic Sun Conference,Atlantic Sun,46
+2698,West Georgia Wolves,United Athletic Conference,UAC,30
+277,West Virginia Mountaineers,Big 12 Conference,Big 12,8
+2717,Western Carolina Catamounts,Southern Conference,SoCon,24
+2710,Western Illinois Leathernecks,Ohio Valley Conference,OVC,20
+98,Western Kentucky Lady Toppers,Conference USA,CUSA,11
+2711,Western Michigan Broncos,Mid-American Conference,MAC,14
+2724,Wichita State Shockers,American Conference,American,62
+2729,William & Mary Tribe,Coastal Athletic Association,CAA,10
+2737,Winthrop Eagles,Big South Conference,Big South,6
+275,Wisconsin Badgers,Big Ten Conference,Big Ten,7
+2747,Wofford Terriers,Southern Conference,SoCon,24
+2750,Wright State Raiders,Horizon League,Horizon,45
+2751,Wyoming Cowgirls,Mountain West Conference,Mountain West,44
+2752,Xavier Musketeers,Big East Conference,Big East,4
+43,Yale Bulldogs,Ivy League,Ivy,12
+2754,Youngstown State Penguins,Horizon League,Horizon,45
