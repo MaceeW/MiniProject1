@@ -32,8 +32,8 @@ body {
     radial-gradient(circle at 10% 34%, rgba(72, 101, 129, 0.04) 0%, transparent 38%);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.62;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -52,9 +52,9 @@ body {
 }
 
 .site-header-inner {
-  max-width: 1200px;
+  max-width: 1420px;
   margin: 0 auto;
-  padding: 14px 28px;
+  padding: 16px 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -64,30 +64,30 @@ body {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   text-decoration: none;
   color: var(--ink);
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 20px;
+  font-size: 22px;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
 .brand-link svg {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
 }
 
 .brand-tag {
   font-family: var(--font-sans);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -95,13 +95,13 @@ body {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 26px;
   flex-wrap: wrap;
 }
 
 .site-nav a {
   text-decoration: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--muted);
   padding-bottom: 2px;
@@ -122,16 +122,16 @@ body {
 /* ---------- Editorial Basketball Hero ---------- */
 .story-opener {
   position: relative;
-  max-width: 1200px;
+  max-width: 1420px;
   margin: 0 auto;
-  padding: 48px 28px 32px;
+  padding: 54px 36px 36px;
   text-align: center;
 }
 
 .court-watermark {
-  width: 220px;
+  width: 260px;
   height: auto;
-  margin: 0 auto 20px;
+  margin: 0 auto 22px;
   display: block;
 }
 
@@ -169,12 +169,12 @@ body {
 .story-opener h1 {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(36px, 5vw, 58px);
-  line-height: 1.08;
+  font-size: clamp(40px, 5.2vw, 66px);
+  line-height: 1.07;
   letter-spacing: -0.02em;
   color: var(--ink);
   max-width: 19ch;
-  margin: 0 auto 18px;
+  margin: 0 auto 20px;
 }
 
 .story-opener h1 em {
@@ -183,10 +183,10 @@ body {
 }
 
 .story-lead {
-  max-width: 62ch;
+  max-width: 66ch;
   margin: 0 auto;
-  font-size: 17px;
-  line-height: 1.64;
+  font-size: 18.5px;
+  line-height: 1.65;
   color: var(--muted);
 }
 
@@ -196,28 +196,23 @@ body {
 }
 
 .hero-findings-grid {
-  max-width: 920px;
+  max-width: 1080px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin: 28px auto 0;
+  gap: 20px;
+  margin: 32px auto 0;
 }
 
 .story-finding {
-  padding: 16px 18px;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   text-align: left;
   background: var(--paper);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
-  border-radius: 8px;
+  border-radius: 10px;
   box-shadow: 0 2px 10px rgba(29, 32, 36, 0.03);
-}
-
-.story-finding.is-secondary {
-  border-top-color: var(--secondary);
 }
 
 .story-finding-top {
@@ -230,7 +225,7 @@ body {
 .story-finding-value {
   color: var(--accent);
   font-family: var(--font-serif);
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: clamp(32px, 3.4vw, 42px);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -241,7 +236,7 @@ body {
 }
 
 .story-finding-kicker {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--muted);
@@ -250,15 +245,15 @@ body {
 .story-finding-title {
   margin: 0;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 700;
 }
 
 .story-finding-detail {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.42;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .hero-visual {
@@ -353,46 +348,45 @@ body {
 
 /* ---------- Global Season Ribbon ---------- */
 .global-season-bar {
-  margin: 18px 0 8px;
-  padding: 12px 18px;
+  margin: 20px 0 10px;
+  padding: 15px 22px;
   background: var(--paper);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: 8px;
+  border-radius: 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
 }
 
 .global-season-info {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 13.5px;
+  gap: 12px;
+  font-size: 14.5px;
   color: var(--text);
 }
 
 .global-season-badge {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--accent-deep);
   background: var(--accent-soft);
-  padding: 3px 9px;
-  border-radius: 4px;
+  padding: 4px 10px;
+  border-radius: 5px;
 }
 
 /* ---------- Main Story Chapters ---------- */
 .story-main {
-  max-width: 1200px;
+  max-width: 1420px;
   margin: 0 auto;
-  padding: 8px 28px 88px;
+  padding: 10px 36px 96px;
 }
 
 .chapter {
-  padding: 46px 0 28px;
+  padding: 56px 0 34px;
   position: relative;
 }
 
@@ -405,41 +399,41 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 20px;
-  margin-bottom: 26px;
+  gap: 22px;
+  margin-bottom: 30px;
 }
 
 .chapter-title-row {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
 }
 
 .chapter-art {
-  width: 78px;
+  width: 92px;
   height: auto;
   flex-shrink: 0;
   filter: drop-shadow(0 4px 8px rgba(29, 32, 36, 0.08));
 }
 
 .chapter-art-lg {
-  width: 104px;
+  width: 120px;
 }
 
 .chapter-intro h2 {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(26px, 3vw, 35px);
+  font-size: clamp(28px, 3.2vw, 40px);
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink);
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 
 .chapter-desc {
   margin: 0;
-  max-width: 60ch;
-  font-size: 15px;
+  max-width: 66ch;
+  font-size: 16px;
   color: var(--muted);
 }
 
@@ -460,14 +454,14 @@ body {
 select,
 input[type="search"] {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 8px 12px;
-  min-height: 38px;
+  padding: 9px 14px;
+  min-height: 42px;
 }
 
 select:focus,
@@ -479,14 +473,14 @@ input[type="search"]:focus {
 .pill-tabs {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .pill-tabs button {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
-  padding: 7px 13px;
+  padding: 8px 15px;
   background: var(--paper);
   color: var(--text);
   border: 1px solid var(--border);
@@ -522,52 +516,52 @@ input[type="search"]:focus {
 .editorial-art-card {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 16px 20px;
+  gap: 20px;
+  padding: 20px 24px;
   background: linear-gradient(135deg, var(--hardwood) 0%, var(--paper) 100%);
   border: 1px solid var(--border);
   border-radius: 10px;
 }
 
 .editorial-art-card img {
-  width: 112px;
+  width: 132px;
   height: auto;
   flex-shrink: 0;
 }
 
 .editorial-art-card h4 {
-  margin: 0 0 4px;
-  font-size: 14px;
+  margin: 0 0 5px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--ink);
 }
 
 .editorial-art-card p {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.48;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--muted);
 }
 
 .trends-story {
   display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 36px;
+  grid-template-columns: 340px 1fr;
+  gap: 40px;
   align-items: start;
 }
 
 .rest-story {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 32px;
+  gap: 36px;
   align-items: start;
 }
 
 .rest-diff-grid {
   display: grid;
   grid-template-columns: 1.25fr 0.85fr;
-  gap: 28px;
-  margin-top: 28px;
+  gap: 32px;
+  margin-top: 32px;
   align-items: stretch;
 }
 
@@ -575,7 +569,7 @@ input[type="search"]:focus {
   background: var(--paper);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 22px 24px;
+  padding: 26px 28px;
 }
 
 .team-chart-card {
@@ -628,54 +622,54 @@ input[type="search"]:focus {
 
 .sub-heading {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 17.5px;
   font-weight: 600;
   color: var(--ink);
-  margin: 0 0 4px;
+  margin: 0 0 5px;
 }
 
 .sub-note {
-  font-size: 13.5px;
+  font-size: 14.5px;
   color: var(--muted);
-  margin: 0 0 16px;
+  margin: 0 0 18px;
 }
 
 /* ---------- Horizontal Bars ---------- */
 .hbar-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .hbar-row {
   display: grid;
-  grid-template-columns: 130px 1fr 72px;
+  grid-template-columns: 145px 1fr 78px;
   align-items: center;
   gap: 14px;
 }
 
 .hbar-name {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--ink);
 }
 
 .hbar-track {
-  height: 28px;
+  height: 32px;
   background: var(--hardwood);
-  border-radius: 4px;
+  border-radius: 5px;
   overflow: hidden;
   position: relative;
 }
 
 .hbar-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: 5px;
   transition: width 0.3s ease;
 }
 
 .hbar-val {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   text-align: right;
   color: var(--ink);
@@ -685,11 +679,11 @@ input[type="search"]:focus {
 .split-metrics {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: 16px;
 }
 
 .metric-item {
-  padding: 14px 16px;
+  padding: 16px 18px;
   background: var(--bg);
   border: 1px solid #EFEAE1;
   border-radius: 8px;
@@ -703,13 +697,13 @@ input[type="search"]:focus {
 }
 
 .metric-item-label {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
 }
 
 .metric-item-ci {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--muted);
 }
 
@@ -717,18 +711,18 @@ input[type="search"]:focus {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
 .metric-item-vals b {
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 29px;
   font-weight: 600;
   line-height: 1.1;
 }
 
 .metric-item-vals span {
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--muted);
 }
 
@@ -762,22 +756,21 @@ input[type="search"]:focus {
 }
 
 .story-aside p {
-  font-size: 14px;
-  line-height: 1.58;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--muted);
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 }
 
 .aside-callout {
-  padding: 14px 16px;
+  padding: 16px 18px;
   background: var(--paper);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 6px;
-  font-size: 13px;
-  line-height: 1.5;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.54;
   color: var(--text);
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .aside-callout strong {
@@ -870,43 +863,43 @@ svg {
 }
 
 .matrix-table th {
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--muted);
   text-align: center;
-  padding: 4px 6px;
+  padding: 5px 6px;
 }
 
 .matrix-table tbody th {
   text-align: right;
-  padding-right: 8px;
+  padding-right: 10px;
   white-space: nowrap;
 }
 
 .matrix-table td {
   border-radius: 6px;
-  padding: 12px 8px;
+  padding: 15px 10px;
   text-align: center;
   border: 1px solid rgba(29, 32, 36, 0.07);
 }
 
 .matrix-table td strong {
   display: block;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.15;
 }
 
 .matrix-table td span {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   opacity: 0.85;
-  margin-top: 3px;
+  margin-top: 4px;
 }
 
 /* ---------- Search & Spotlight ---------- */
 .search-wrap {
   position: relative;
-  width: 260px;
+  width: 290px;
   max-width: 100%;
 }
 
@@ -959,16 +952,15 @@ svg {
 .spotlight {
   background: var(--paper);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: 8px;
-  padding: 20px 24px;
-  margin-top: 20px;
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-top: 22px;
 }
 
 .spotlight-grid {
   display: grid;
   grid-template-columns: 1.15fr 1.85fr;
-  gap: 28px;
+  gap: 32px;
   align-items: center;
 }
 
@@ -983,7 +975,7 @@ svg {
 .spotlight h3 {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 28px;
+  font-size: 32px;
   line-height: 1.1;
   margin: 0;
   color: var(--ink);
@@ -991,9 +983,9 @@ svg {
 
 .conf-pill {
   display: inline-block;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: var(--secondary-soft);
   color: var(--secondary);
@@ -1002,24 +994,24 @@ svg {
 .spotlight-kpis {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 18px;
 }
 
 .spotlight-kpi {
   border-left: 1px solid var(--border);
-  padding-left: 14px;
+  padding-left: 16px;
 }
 
 .spotlight-kpi span {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .spotlight-kpi b {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 26px;
+  font-size: 30px;
   line-height: 1.1;
   color: var(--ink);
 }
@@ -1044,15 +1036,15 @@ svg {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 14.5px;
 }
 
 .data-table thead th {
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted);
   text-align: right;
-  padding: 13px 12px;
+  padding: 14px 14px;
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
@@ -1076,7 +1068,7 @@ svg {
 
 .data-table tbody td {
   text-align: right;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-bottom: 1px solid #F1EDE6;
   white-space: nowrap;
 }
@@ -1192,13 +1184,13 @@ svg {
 
 .btn-flat {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 7px 14px;
+  padding: 8px 16px;
   cursor: pointer;
 }
 
@@ -1209,17 +1201,17 @@ svg {
 .rest-tables-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  margin-top: 28px;
+  gap: 32px;
+  margin-top: 32px;
 }
 
 .sweet-spot-note {
-  margin-top: 10px;
-  padding: 10px 14px;
+  margin-top: 12px;
+  padding: 12px 16px;
   background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
-  border-radius: 4px;
-  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
   color: var(--text);
 }
 
@@ -1242,7 +1234,6 @@ svg {
 .status-banner {
   padding: 16px 20px;
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
   border-radius: 6px;
   background: var(--paper);
   font-size: 14px;
