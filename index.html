@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nothing Better Than Winning At Home</title>
+<title>The Home Edge: Venue Advantage &amp; Rest Intervals (2017–2026)</title>
 <link rel="icon" type="image/png" href="thumbnail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=7">
 <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
@@ -16,11 +16,12 @@
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand-link" href="index.html">
-      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
         <circle cx="16" cy="16" r="14" fill="#D95D24"/>
         <path d="M2 16 H30 M16 2 V30" stroke="#FAF8F5" stroke-width="1.6" fill="none"/>
         <path d="M6 6 C11 11, 11 21, 6 26 M26 6 C21 11, 21 21, 26 26" stroke="#FAF8F5" stroke-width="1.6" fill="none"/>
       </svg>
+      <span>The Home Edge</span>
     </a>
     <nav class="site-nav" aria-label="Page navigation">
       <a href="#overview" class="is-active">Overview</a>
@@ -42,25 +43,28 @@
     <circle cx="120" cy="83" r="4.5" fill="none" stroke="#D95D24" stroke-width="1.6"/>
   </svg>
 
-  <h1>Nothing Better Than <em>Winning at Home</em></h1>
+  <h1>The Home Edge: <em>Venue Advantage &amp; Rest Intervals (2017–2026)</em></h1>
   <p class="story-lead" id="heroSummary">
-    Across ten regular seasons of NCAA Division I women's basketball, home teams hold a steady edge on the scoreboard while back-to-back games chip away at shooting and win rate.
+    Across ten regular seasons of Ncaa Division 1 women's basketball, home teams hold a steady edge on the scoreboard while back-to-back games chip away at shooting and win rate.
   </p>
 
-  <div class="hero-findings" role="status" aria-live="polite">
-    <div class="story-finding story-finding-home">
-      <span class="story-finding-value num" id="homeFindingValue">— pp</span>
-      <div>
-        <p class="story-finding-title" id="homeFindingTitle">Home-court win-rate edge</p>
-        <p class="story-finding-detail" id="homeFindingDetail">Loading home vs. away split…</p>
+  <div class="hero-findings-grid">
+    <div class="story-finding" role="status" aria-live="polite">
+      <div class="story-finding-top">
+        <span class="story-finding-kicker">Venue Edge</span>
+        <span class="story-finding-value num" id="homeFindingValue">-- pp</span>
       </div>
+      <p class="story-finding-title" id="homeFindingTitle">Home-court win-rate advantage</p>
+      <p class="story-finding-detail" id="homeFindingDetail">Loading home vs. away split…</p>
     </div>
-    <div class="story-finding story-finding-rest">
-      <span class="story-finding-value num" id="restFindingValue">— pp</span>
-      <div>
-        <p class="story-finding-title" id="restFindingTitle">Rest-day win-rate edge</p>
-        <p class="story-finding-detail" id="restFindingDetail">Loading rest comparison…</p>
+
+    <div class="story-finding is-secondary" role="status" aria-live="polite">
+      <div class="story-finding-top">
+        <span class="story-finding-kicker">Rest Edge</span>
+        <span class="story-finding-value num" id="restFindingValue">-- pp</span>
       </div>
+      <p class="story-finding-title" id="restFindingTitle">Rest-day win-rate difference</p>
+      <p class="story-finding-detail" id="restFindingDetail">Loading rest comparison…</p>
     </div>
   </div>
 </section>
@@ -69,29 +73,53 @@
 
   <div id="errorBanner" class="status-banner" hidden></div>
 
+  <!-- Global Synced Season Bar -->
+  <div class="global-season-bar" role="region" aria-label="Global season filter">
+    <div class="global-season-info">
+      <span class="global-season-badge">Global Season Filter</span>
+      <span>Updates box-score splits, trend highlights, and rest/fatigue comparisons together.</span>
+    </div>
+    <div class="controls">
+      <div class="pill-tabs" id="seasonQuickPills" role="group" aria-label="Quick season presets">
+        <button type="button" data-season="all" aria-pressed="true">All 10 seasons</button>
+        <button type="button" data-season="2021" aria-pressed="false">2021 Empty Arenas</button>
+        <button type="button" data-season="2026" aria-pressed="false">2026 Latest</button>
+      </div>
+      <select id="seasonPick" name="season" aria-label="Filter dashboard by season"></select>
+    </div>
+  </div>
+
   <!-- Home vs Away Split -->
   <section class="chapter" id="splitSection">
     <div class="chapter-intro">
       <div>
         <h2>Home vs. away performance</h2>
-        <p class="chapter-desc">Filter any single season to update this split, highlight the ten-year trends, and slice the rest &amp; fatigue section below.</p>
-      </div>
-      <div class="controls">
-        <label class="control-label" for="seasonPick">Season</label>
-        <select id="seasonPick" name="season" aria-label="Filter by season"></select>
+        <p class="chapter-desc">Compare win rates alongside both per-game averages and game-to-game spread (median, interquartile range, and 10th–90th percentile).</p>
       </div>
     </div>
 
     <div class="split-story">
-      <div>
-        <h3 class="sub-heading">Win rate comparison</h3>
-        <p class="sub-note" id="hbarNote">Weighted across regular-season games.</p>
-        <div class="hbar-list" id="hbars"></div>
+      <div class="split-left-stack">
+        <div>
+          <h3 class="sub-heading">Win rate comparison</h3>
+          <p class="sub-note" id="hbarNote">Weighted across regular-season games.</p>
+          <div class="hbar-list" id="hbars"></div>
+        </div>
+
+        <div class="editorial-art-card">
+          <img src="images/hoop-net.png" alt="Editorial illustration of a basketball arcing toward an orange rim and white net">
+          <div>
+            <h4>Why the gap holds every night</h4>
+            <p>
+              Home teams shoot roughly 2.5–3 percentage points better and turn the ball over slightly less, shifting the entire scoring-margin distribution upward rather than relying on a handful of blowouts.
+            </p>
+          </div>
+        </div>
       </div>
 
       <div class="surface-card">
-        <h3 class="sub-heading">Box-score differential &amp; spread</h3>
-        <p class="sub-note">Per-game averages for <span class="tone-accent">home</span> vs. <span class="tone-secondary">visiting</span> teams, with 25th&ndash;75th percentile (IQR) bars and 10th&ndash;90th whiskers.</p>
+        <h3 class="sub-heading">Box-score differential &amp; distribution</h3>
+        <p class="sub-note">Mean (&plusmn;95% Ci) plus 10th–90th percentile whiskers &amp; 25th–75th Iqr bars for <span class="tone-accent">home</span> vs. <span class="tone-secondary">visiting</span> teams.</p>
         <div class="split-metrics" id="splitMetrics"></div>
       </div>
     </div>
@@ -102,7 +130,7 @@
     <div class="chapter-intro">
       <div>
         <h2>How the home edge moved from 2017 to 2026</h2>
-        <p class="chapter-desc">Separating win percentage from scoring margin shows both the sharp 2021 empty-arena dip and the wider margin gap that followed.</p>
+        <p class="chapter-desc">Separating win percentage from scoring margin reveals both the 2021 empty-arena compression and the wider margin gap that followed.</p>
       </div>
     </div>
 
@@ -114,18 +142,21 @@
           <span class="legend-item"><i class="swatch swatch-box" style="background:var(--accent-soft);border:1px solid var(--accent)"></i>Win-rate gap</span>
           <span class="legend-item"><i class="swatch swatch-box" style="background:var(--ink)"></i>Home scoring margin</span>
         </div>
-        <p id="trendsNarrative">
-          In normal seasons with full crowds, home teams win roughly six out of ten games. In 2020, postseason tournaments were canceled in March after the regular season wrapped; when arenas emptied in 2021, the home edge compressed toward parity before bouncing back.
+        <p>
+          In <strong>2020</strong>, regular-season play finished normally (5,426 games, 61.8% home win rate) right before March tournaments were canceled. When arenas emptied in <strong>2021</strong>, schedule volume dropped to 3,706 games and home win rate compressed to <strong>59.3%</strong>.
         </p>
-        <p class="sub-note" id="trendsDriverNote" style="margin-bottom:0"></p>
+        <div class="aside-callout">
+          <strong>Why did margin climb from +5.0 to +8.1?</strong><br>
+          Even as home win rate stayed near ~62%, home scoring climbed from <strong>67.4</strong> (2017) to <strong>69.7 ppg</strong> (2026) and home Fg% rose from <strong>41.2%</strong> to <strong>42.1%–42.4%</strong>, while visiting scoring slipped from 62.3–63.4 down to <strong>61.5 ppg</strong>, widening decisive home wins without flipping many close games.
+        </div>
       </div>
 
       <div class="chart-stack">
         <div class="surface-card">
-          <svg id="winRateChart" viewBox="0 0 820 272" role="img" aria-label="Home and away win rate by season from 2017 to 2026"></svg>
+          <svg id="winRateChart" viewBox="0 0 820 270" role="img" aria-label="Home and away win rate by season from 2017 to 2026"></svg>
         </div>
         <div class="surface-card">
-          <svg id="marginChart" viewBox="0 0 820 220" role="img" aria-label="Average home scoring margin by season from 2017 to 2026"></svg>
+          <svg id="marginChart" viewBox="0 0 820 215" role="img" aria-label="Average home scoring margin by season from 2017 to 2026"></svg>
         </div>
       </div>
     </div>
@@ -134,11 +165,17 @@
   <!-- Team Explorer -->
   <section class="chapter" id="teams">
     <div class="chapter-intro">
-      <div>
-        <h2>Every program's home-court edge</h2>
-        <p class="chapter-desc">Plotting <strong>Home Win % vs. Away Win %</strong> across all ten seasons separates dominant programs (top-right) from home-reliant ones (top-left). Distance above the diagonal equals home-court edge (+pp).</p>
+      <div class="chapter-title-row">
+        <img class="chapter-art" src="images/playbook-whistle.png" alt="Editorial illustration of a basketball coach clipboard with X and O play arrows and a whistle">
+        <div>
+          <h2>Every program's home-court edge</h2>
+          <p class="chapter-desc">Plotting <strong>Away Win %</strong> against <strong>Home Win %</strong> separates dominant contenders (top-right) from home-reliant teams (top-left). Distance above the diagonal parity line equals the exact home-court edge (+pp).</p>
+        </div>
       </div>
       <div class="controls">
+        <select id="conferencePick" aria-label="Filter by conference">
+          <option value="all">All conferences</option>
+        </select>
         <div class="search-wrap">
           <input type="search" id="teamSearch" name="teamSearch" placeholder="Search all programs" autocomplete="off" role="combobox" aria-label="Search a team" aria-controls="teamResults" aria-autocomplete="list" aria-expanded="false">
           <ul id="teamResults" role="listbox" hidden></ul>
@@ -146,24 +183,18 @@
       </div>
     </div>
 
-    <div class="team-scatter-layout">
-      <div class="surface-card team-chart-card">
-        <svg id="teamChart" viewBox="0 0 700 470" role="img" aria-label="2D scatterplot of home win percentage versus away win percentage across Division I programs"></svg>
+    <div class="surface-card team-chart-card" tabindex="0" aria-label="Home-court edge explorer chart">
+      <div class="chart-card-header">
+        <div class="chart-guide" id="teamChartGuide">
+          <span class="chart-guide-item"><i class="guide-dash"></i>Dashed line = equal home &amp; away win rate (0 pp)</span>
+          <span class="chart-guide-item"><i class="guide-arrow"></i>Height above line = home-court edge (+pp)</span>
+        </div>
+        <div class="pill-tabs" id="teamViewToggle" role="group" aria-label="Choose chart view">
+          <button type="button" data-view="scatter" aria-pressed="true">Home vs. Away</button>
+          <button type="button" data-view="swarm" aria-pressed="false">Edge swarm</button>
+        </div>
       </div>
-
-      <aside class="surface-card team-guide-card" aria-label="How to read the scatterplot">
-        <h3 class="sub-heading">Reading the 2D court map</h3>
-        <p class="sub-note" style="margin-bottom:14px">
-          A 1D gap ranking makes undefeated powerhouses look "road-resilient" simply because they win everywhere. Plotting both axes restores context:
-        </p>
-        <ul class="guide-list">
-          <li><strong>Above the diagonal (y = x):</strong> Programs win more at home than on the road; vertical lift shows exact <code>+pp</code> home edge.</li>
-          <li><strong>Top-right (Dominant):</strong> Elite teams that win at high rates in any gym, keeping their home-away gap modest.</li>
-          <li><strong>Top-left (Home-reliant):</strong> Mid-tier or travel-heavy programs that protect home court well but struggle away.</li>
-          <li><strong>Bottom-left (Struggling):</strong> Teams with low win rates both at home and on the road.</li>
-        </ul>
-        <p class="sub-note" id="scatterScopeNote" style="margin:14px 0 0">Showing all qualified programs (min. 20 home &amp; 20 away games).</p>
-      </aside>
+      <svg id="teamChart" viewBox="0 0 1120 430" role="img" aria-label="Home-court edge across qualified Division 1 programs"></svg>
     </div>
 
     <div class="spotlight" id="teamPanel">
@@ -171,14 +202,11 @@
     </div>
 
     <div class="table-toolbar">
-      <div class="toolbar-filters">
-        <div class="pill-tabs" id="teamFilterBtns" role="group" aria-label="Leaderboard filter">
-          <button type="button" data-filter="all" aria-pressed="true">All qualified</button>
-          <button type="button" data-filter="top_edge" aria-pressed="false">Strongest home edge (&ge; +15 pp)</button>
-          <button type="button" data-filter="negative" aria-pressed="false">Road-resilient (&lt; +15 pp)</button>
-          <button type="button" data-filter="elite" aria-pressed="false">65%+ win programs</button>
-        </div>
-        <select id="conferencePick" name="conference" aria-label="Filter by conference"></select>
+      <div class="pill-tabs" id="teamFilterBtns" role="group" aria-label="Leaderboard filter">
+        <button type="button" data-filter="all" aria-pressed="true">All qualified</button>
+        <button type="button" data-filter="top_edge" aria-pressed="false">Strongest home edge (&ge; +15 pp)</button>
+        <button type="button" data-filter="negative" aria-pressed="false">Road-resilient (&lt; +15 pp)</button>
+        <button type="button" data-filter="elite" aria-pressed="false">65%+ win programs</button>
       </div>
       <button type="button" class="btn-flat" id="toggleAllRows">Show all programs</button>
     </div>
@@ -189,7 +217,7 @@
           <tr>
             <th class="align-left">#</th>
             <th class="align-left sortable" data-key="team_location">Program</th>
-            <th class="align-left sortable" data-key="conference">Conf.</th>
+            <th class="align-left sortable" data-key="conference_short_name">Conf</th>
             <th class="sortable" data-key="total_games">Games</th>
             <th class="sortable" data-key="overall_win_pct">Overall</th>
             <th class="sortable" data-key="home_win_pct">Home</th>
@@ -197,7 +225,7 @@
             <th class="sortable is-sorted" data-key="home_advantage">Home edge &darr;</th>
             <th class="sortable" data-key="avg_home_margin">Home margin</th>
             <th class="sortable" data-key="avg_away_margin">Away margin</th>
-            <th class="sortable" data-key="avg_fg_pct">FG%</th>
+            <th class="sortable" data-key="avg_fg_pct">Fg%</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -205,19 +233,23 @@
     </div>
     <div class="table-footer">
       <span id="tableCountLabel">Loading programs...</span>
-      <span>All 10 seasons &middot; Minimum 20 home and 20 away games</span>
+      <span>Minimum 20 home and 20 away games</span>
     </div>
   </section>
 
   <!-- Rest & Fatigue -->
   <section class="chapter" id="rest">
     <div class="chapter-intro">
-      <div>
-        <h2>Rest between games &mdash; and the "rest vs. rust" sweet spot</h2>
-        <p class="chapter-desc" id="restNarrative">Rest intervals are counted strictly from each team's previous game in the same season.</p>
+      <div class="chapter-title-row">
+        <img class="chapter-art chapter-art-lg" src="images/rest-turnaround.png" alt="Editorial illustration of a basketball, courtside stopwatch, and basketball sneaker">
+        <div>
+          <h2>Rest between games &amp; opponent rest differential</h2>
+          <p class="chapter-desc" id="restNarrative">Rest intervals are counted strictly from each team's previous game in the same season.</p>
+        </div>
       </div>
       <div class="controls">
-        <select id="restSeasonPick" name="restSeason" aria-label="Filter rest section by season"></select>
+        <label class="control-label" for="restSeasonPick">Season</label>
+        <select id="restSeasonPick" aria-label="Filter rest section by season"></select>
         <div class="pill-tabs" id="metricToggle" role="group" aria-label="Select rest metric">
           <button type="button" data-metric="win_pct" aria-pressed="true">Win rate</button>
           <button type="button" data-metric="avg_margin" aria-pressed="false">Avg margin</button>
@@ -246,21 +278,18 @@
     </div>
 
     <!-- Rest-Differential Matchup View -->
-    <div class="surface-card rest-diff-card">
-      <div class="rest-diff-header">
-        <div>
-          <h3 class="sub-heading">Head-to-head rest differential: Home rest vs. Away rest</h3>
-          <p class="sub-note" id="restDiffNote" style="margin-bottom:10px">
-            Comparing paired games by relative rest isolates physical recovery from facing a road team on a back-to-back.
-          </p>
-        </div>
-        <div class="legend legend-inline" style="margin-bottom:6px">
-          <span class="legend-item"><i class="swatch swatch-box" style="background:var(--accent)"></i>Home rest edge</span>
-          <span class="legend-item"><i class="swatch swatch-box" style="background:var(--ink)"></i>Even rest</span>
-          <span class="legend-item"><i class="swatch swatch-box" style="background:var(--secondary)"></i>Away rest edge</span>
-        </div>
+    <div class="rest-diff-grid">
+      <div class="surface-card">
+        <h3 class="sub-heading">Rest-differential matchups: Home vs. Away rest</h3>
+        <p class="sub-note" id="restDiffNote">Pairing both teams in each game isolates physical recovery from facing a fatigued road opponent.</p>
+        <svg id="restDiffChart" viewBox="0 0 740 310" role="img" aria-label="Horizontal bar chart of home win rate by home versus away rest differential"></svg>
       </div>
-      <svg id="restDiffChart" viewBox="0 0 760 250" role="img" aria-label="Home win rate by rest differential between home and away teams"></svg>
+
+      <div class="surface-card">
+        <h3 class="sub-heading">3&times;3 Home &times; Away rest matrix</h3>
+        <p class="sub-note">Home win %, scoring margin, and game volume across every rest combination.</p>
+        <div id="restMatrix"></div>
+      </div>
     </div>
 
     <div class="rest-tables-grid">
@@ -272,10 +301,13 @@
         </div>
       </div>
       <div>
-        <h3 class="sub-heading">Four-tier breakdown</h3>
-        <p class="sub-note rest-sweet-callout" id="restDetailNote">Separates 2&ndash;3 day rest from 4+ day extended breaks.</p>
+        <h3 class="sub-heading">Four-tier breakdown: the 2&ndash;3 day sweet spot</h3>
+        <p class="sub-note">Win rate peaks at 2&ndash;3 days off before softening after 4+ days off.</p>
         <div class="table-scroll">
           <table class="data-table" id="restDetailTable"></table>
+        </div>
+        <div class="sweet-spot-note">
+          <strong>Rhythm vs. recovery:</strong> Teams with <strong>2&ndash;3 days off</strong> hit peak win rate and margin, while <strong>4+ days off</strong> cools back toward 50%, suggesting game rhythm matters alongside physical recovery.
         </div>
       </div>
     </div>
@@ -286,7 +318,7 @@
       <div>
         <h2>Data and methods</h2>
         <p class="chapter-desc">
-          Source: the <a href="https://uofi.app.box.com/s/vhbl9evt5aoqyiduq4pkgehm5on9cuaq">official 2027 Love Data Week NCAA Women's Basketball dataset</a>,
+          Source: the <a href="https://uofi.app.box.com/s/vhbl9evt5aoqyiduq4pkgehm5on9cuaq">official 2027 Love Data Week Ncaa Women's Basketball dataset</a>,
           including regular-season Division I game logs and team data for 2017&ndash;2026.
         </p>
       </div>
@@ -294,10 +326,10 @@
     <div class="surface-card">
       <h3 class="sub-heading">Data preparation</h3>
       <p>
-        The data was filtered to regular-season games; opponent scores were mapped; duplicate rows and records
-        with missing statistics were removed; rest intervals and paired home-away rest differentials were calculated; and team conferences and colors were extracted.
+        The data was filtered to regular-season games; opponent scores and game-level rest matchups were paired via <code>game_id</code>; duplicate rows and records
+        with missing statistics were removed; rest intervals were calculated within each season; and team conferences and colors were joined from team metadata.
       </p>
-      <p class="sub-note" style="margin-bottom:0">
+      <p class="sub-note">
         Prepared files: <code>cleaned_team_box.csv</code>, <code>cleaned_teams.csv</code>, and <code>colors.csv</code>.
       </p>
     </div>
@@ -307,12 +339,23 @@
 
 <div class="tip" id="tip"></div>
 
-<script src="shared.js"></script>
-<script src="data.js"></script>
+<script src="shared.js?v=7"></script>
+<script src="data.js?v=6"></script>
 <script>
 const { showTip, hideTip, fmtSigned, renderRestModule } = window.CourtEdge;
 
-window.CourtEdgeData.load().then(({ seasons: rawSeasons, overallDist, teams: rawTeams, rest, restDetail, restVenue, restDiff, restBySeason }) => {
+window.CourtEdgeData.load().then(({
+  seasons: rawSeasons,
+  teams: rawTeams,
+  conferences,
+  boxDistributions,
+  restBySeason,
+  rest,
+  restDetail,
+  restVenue,
+  restMatchups,
+  restMatrix,
+}) => {
   const seasons = rawSeasons.map(d => ({
     season: Number(d.season),
     team_home_away: String(d.team_home_away).toLowerCase(),
@@ -321,18 +364,15 @@ window.CourtEdgeData.load().then(({ seasons: rawSeasons, overallDist, teams: raw
     avg_margin: Number(d.avg_margin),
     avg_pts: Number(d.avg_pts ?? 0),
     opp_pts: Number(d.opp_pts ?? 0),
-    avg_combined_pts: Number(d.avg_combined_pts ?? 0),
-    avg_fga: Number(d.avg_fga ?? 0),
-    blowout_15_pct: Number(d.blowout_15_pct ?? 0),
     avg_fg_pct: Number(d.avg_fg_pct ?? 0),
     avg_turnovers: Number(d.avg_turnovers ?? 0),
-    dist: d.dist,
+    avg_fga: Number(d.avg_fga ?? 0),
   }));
 
   const teams = rawTeams.map(d => ({
     team_location: d.team_location,
-    conference: d.conference || 'Other',
-    conference_name: d.conference_name || d.conference || 'Other',
+    conference_name: d.conference_name,
+    conference_short_name: d.conference_short_name,
     home_win_pct: Number(d.home_win_pct),
     away_win_pct: Number(d.away_win_pct),
     overall_win_pct: Number(d.overall_win_pct ?? 0),
@@ -350,15 +390,16 @@ window.CourtEdgeData.load().then(({ seasons: rawSeasons, overallDist, teams: raw
     restRaw: rest,
     detailRaw: Array.isArray(restDetail) ? restDetail : [],
     venueRaw: restVenue,
-    diffRaw: restDiff,
-    restBySeason,
+    matchupsRaw: restMatchups,
+    matrixRaw: restMatrix,
+    seasonLabel: '2017–2026',
     narrativeSelector: '#restNarrative',
   });
 
-  drawHeaderAndKpis(seasons, rest);
+  drawHeaderAndKpis(seasons, restApi.restRows, teams.length);
   const trendApi = drawTrendCharts(seasons);
-  initSeasonSync(seasons, overallDist, trendApi, restApi);
-  initTeamExplorer(teams);
+  initGlobalSeasonControls(seasons, boxDistributions, trendApi, restBySeason, restApi);
+  initTeamExplorer(teams, conferences);
 }).catch(err => {
   const banner = d3.select('#errorBanner');
   banner.attr('hidden', null).html(
@@ -368,139 +409,103 @@ window.CourtEdgeData.load().then(({ seasons: rawSeasons, overallDist, teams: raw
   console.error(err);
 });
 
-function drawHeaderAndKpis(seasons, restRows) {
+function drawHeaderAndKpis(seasons, restRows, qualifiedCount) {
   const home = seasons.filter(d => d.team_home_away === 'home').sort((a, b) => a.season - b.season);
   const away = seasons.filter(d => d.team_home_away === 'away').sort((a, b) => a.season - b.season);
   const first = home[0];
   const last = home[home.length - 1];
   const totalHomeGames = d3.sum(home, d => d.games);
   const totalAwayGames = d3.sum(away, d => d.games);
-  const totalTeamGames = d3.sum(seasons, d => d.games);
-  const totalGames = Math.round(totalTeamGames / 2);
-
   const overallHomeWin = totalHomeGames ? d3.sum(home, d => d.win_pct * d.games) / totalHomeGames : 0;
   const overallAwayWin = totalAwayGames ? d3.sum(away, d => d.win_pct * d.games) / totalAwayGames : 0;
   const overallHomeMargin = totalHomeGames ? d3.sum(home, d => d.avg_margin * d.games) / totalHomeGames : 0;
-  const homeEdgePp = overallHomeWin - overallAwayWin;
+  const venueGap = overallHomeWin - overallAwayWin;
+
+  const totalTeamGames = d3.sum(seasons, d => d.games);
+  const totalGames = Math.round(totalTeamGames / 2);
 
   const b2b = restRows.find(d => d.rest_group === 'Consecutive day');
   const rested = restRows.find(d => d.rest_group === '2+ days off');
   const restGapValue = b2b && rested ? rested.win_pct - b2b.win_pct : null;
+  const restGap = restGapValue === null ? '--' : Math.abs(restGapValue).toFixed(1);
 
   d3.select('#heroSummary').html(
     `Across <strong>${d3.format(',')(totalGames)}</strong> regular-season games (${first.season}&ndash;${last.season}), ` +
-    `home teams won <strong>${overallHomeWin.toFixed(1)}%</strong> overall (<strong>${last.win_pct.toFixed(1)}%</strong> in ${last.season}) and outscored visitors by ` +
-    `<strong>${fmtSigned(last.avg_margin, 1)} points</strong> per game in ${last.season}, up from <strong>${fmtSigned(first.avg_margin, 1)}</strong> in ${first.season}.`
+    `home teams won <strong>${overallHomeWin.toFixed(1)}%</strong> overall (reaching <strong>${last.win_pct.toFixed(1)}%</strong> and <strong>${fmtSigned(last.avg_margin, 1)} pts</strong> in ${last.season}), ` +
+    `while consecutive-day turnarounds chip away at shooting and win rate.`
   );
 
-  d3.select('#homeFindingValue').text(fmtSigned(homeEdgePp, 1, ' pp'));
-  d3.select('#homeFindingTitle').text(`Home-court win-rate edge (${overallHomeWin.toFixed(1)}% home)`);
+  d3.select('#homeFindingValue').text(fmtSigned(venueGap, 1, ' pp'));
+  d3.select('#homeFindingTitle').text(`Home teams win ${overallHomeWin.toFixed(1)}% overall`);
   d3.select('#homeFindingDetail').text(
-    `${overallHomeWin.toFixed(1)}% home win rate vs. ${overallAwayWin.toFixed(1)}% away (${fmtSigned(overallHomeMargin, 1)} avg margin across all ${home.length} seasons; ${fmtSigned(last.avg_margin, 1)} in ${last.season}).`
+    `${overallHomeWin.toFixed(1)}% at home vs. ${overallAwayWin.toFixed(1)}% away (${fmtSigned(overallHomeMargin, 1, ' pts')} avg margin across 10 seasons).`
   );
 
-  d3.select('#restFindingValue').text(restGapValue === null ? '— pp' : fmtSigned(restGapValue, 1, ' pp'));
+  d3.select('#restFindingValue').text(restGapValue === null ? '-- pp' : fmtSigned(restGapValue, 1, ' pp'));
   d3.select('#restFindingTitle').text(
     restGapValue === null
-      ? 'Rest-day win-rate edge'
+      ? 'Rest-day win-rate difference'
       : restGapValue >= 0
-        ? 'Rest-day win-rate boost (2+ days off)'
-        : 'Win rate was higher on consecutive days'
+        ? 'Win rate rises with 2+ days off'
+        : 'Win rate is higher on consecutive days'
   );
   d3.select('#restFindingDetail').text(
     b2b && rested
-      ? `${rested.win_pct.toFixed(1)}% with 2+ days off vs. ${b2b.win_pct.toFixed(1)}% on consecutive days, across ${first.season}–${last.season} regular seasons.`
+      ? `${rested.win_pct.toFixed(1)}% with 2+ days off vs. ${b2b.win_pct.toFixed(1)}% on consecutive days across ${first.season}–${last.season}.`
       : 'Rest comparison is unavailable.'
   );
 }
 
-function initSeasonSync(seasons, overallDist, trendApi, restApi) {
+function renderDistributionStrip(distHome, distAway, domain, fmtFn) {
+  const W = 250;
+  const H = 40;
+  const padL = 6;
+  const padR = 6;
+  const x = d3.scaleLinear().domain(domain).range([padL, W - padR]).clamp(true);
+  const rows = [
+    { d: distHome, y: 12, color: '#D95D24', soft: 'rgba(217, 93, 36, 0.28)', label: 'H' },
+    { d: distAway, y: 28, color: '#486581', soft: 'rgba(72, 101, 129, 0.28)', label: 'A' },
+  ];
+
+  const lines = rows.map(r => {
+    const p10 = x(r.d.p10);
+    const p90 = x(r.d.p90);
+    const q25 = x(r.d.q25);
+    const q75 = x(r.d.q75);
+    const med = x(r.d.median);
+    return `
+      <line x1="${p10.toFixed(1)}" x2="${p90.toFixed(1)}" y1="${r.y}" y2="${r.y}" stroke="${r.color}" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+      <rect x="${q25.toFixed(1)}" y="${(r.y - 4.5).toFixed(1)}" width="${Math.max(2, q75 - q25).toFixed(1)}" height="9" rx="2.5" fill="${r.soft}" stroke="${r.color}" stroke-width="1"/>
+      <line x1="${med.toFixed(1)}" x2="${med.toFixed(1)}" y1="${r.y - 6}" y2="${r.y + 6}" stroke="${r.color}" stroke-width="2"/>
+    `;
+  }).join('');
+
+  return `
+    <svg class="dist-svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      ${domain[0] < 0 && domain[1] > 0 ? `<line x1="${x(0).toFixed(1)}" x2="${x(0).toFixed(1)}" y1="2" y2="${H - 2}" stroke="#D4C5B0" stroke-dasharray="2 2"/>` : ''}
+      ${lines}
+    </svg>
+    <div class="dist-caption">
+      <span>Iqr: ${fmtFn(distHome.q25)} to ${fmtFn(distHome.q75)}</span>
+      <span>10th–90th: ${fmtFn(distHome.p10)} to ${fmtFn(distHome.p90)}</span>
+    </div>
+  `;
+}
+
+function initGlobalSeasonControls(seasons, boxDistributions, trendApi, restBySeason, restApi) {
   const years = [...new Set(seasons.map(d => d.season))].sort((a, b) => b - a);
   const selectors = [d3.select('#seasonPick'), d3.select('#restSeasonPick')];
   selectors.forEach(sel => {
     sel.append('option').attr('value', 'all').text('All ten seasons (2017–2026)');
-    years.forEach(y => sel.append('option').attr('value', y).text(`${y} regular season`));
+    years.forEach(y => sel.append('option').attr('value', String(y)).text(`${y} regular season${y === 2021 ? ' (Covid)' : ''}`));
   });
 
-  const metricSpecs = [
-    {
-      key: 'margin',
-      avgKey: 'avg_margin',
-      label: 'Scoring margin',
-      domain: [-35, 35],
-      fmtAvg: v => fmtSigned(v, 1),
-      fmtSub: v => `vs. ${fmtSigned(v, 1)} away`,
-      fmtRange: d => `${fmtSigned(d.q1, 1)} to ${fmtSigned(d.q3, 1)}`,
-    },
-    {
-      key: 'pts',
-      avgKey: 'avg_pts',
-      label: 'Points per game',
-      domain: [35, 100],
-      fmtAvg: v => v.toFixed(1),
-      fmtSub: v => `vs. ${v.toFixed(1)} away`,
-      fmtRange: d => `${d.q1.toFixed(0)}–${d.q3.toFixed(0)}`,
-    },
-    {
-      key: 'fg_pct',
-      avgKey: 'avg_fg_pct',
-      label: 'Field goal %',
-      domain: [22, 58],
-      fmtAvg: v => v.toFixed(1) + '%',
-      fmtSub: v => `vs. ${v.toFixed(1)}% away`,
-      fmtRange: d => `${d.q1.toFixed(1)}–${d.q3.toFixed(1)}%`,
-    },
-    {
-      key: 'turnovers',
-      avgKey: 'avg_turnovers',
-      label: 'Turnovers / game',
-      domain: [6, 28],
-      fmtAvg: v => v.toFixed(1),
-      fmtSub: v => `vs. ${v.toFixed(1)} away`,
-      fmtRange: d => `${d.q1.toFixed(1)}–${d.q3.toFixed(1)}`,
-    },
-  ];
-
-  function renderDistBar(spec, homeDist, awayDist) {
-    const [minD, maxD] = spec.domain;
-    const pct = v => Math.max(0, Math.min(100, ((v - minD) / (maxD - minD)) * 100));
-
-    const trackRow = (d, toneClass, sideLabel) => {
-      const wStart = pct(d.p10);
-      const wEnd = pct(d.p90);
-      const qStart = pct(d.q1);
-      const qEnd = pct(d.q3);
-      const medPos = pct(d.med);
-      return `
-        <div class="dist-row" title="${sideLabel}: 10th ${d.p10}, IQR ${d.q1}–${d.q3}, Median ${d.med}, 90th ${d.p90}">
-          <span class="dist-side ${toneClass}">${sideLabel}</span>
-          <div class="dist-track">
-            <div class="dist-whisker ${toneClass}" style="left:${wStart.toFixed(1)}%;width:${Math.max(1, wEnd - wStart).toFixed(1)}%"></div>
-            <div class="dist-iqr ${toneClass}" style="left:${qStart.toFixed(1)}%;width:${Math.max(2, qEnd - qStart).toFixed(1)}%"></div>
-            <div class="dist-med ${toneClass}" style="left:${medPos.toFixed(1)}%"></div>
-          </div>
-        </div>
-      `;
-    };
-
-    return `
-      <div class="dist-block">
-        ${trackRow(homeDist, 'is-home', 'H')}
-        ${trackRow(awayDist, 'is-away', 'A')}
-        <div class="dist-caption num">IQR: <span class="tone-accent">${spec.fmtRange(homeDist)}</span> vs. <span class="tone-secondary">${spec.fmtRange(awayDist)}</span></div>
-      </div>
-    `;
-  }
-
-  function renderAllForSeason(val) {
-    selectors.forEach(sel => sel.property('value', val));
-
+  function renderSplit(val) {
     const subset = val === 'all' ? seasons : seasons.filter(d => d.season === Number(val));
     const summarize = venue => {
       const rows = subset.filter(d => d.team_home_away === venue);
       const games = d3.sum(rows, d => d.games);
       const wAvg = key => games > 0 ? d3.sum(rows, d => d[key] * d.games) / games : 0;
-      const dist = val === 'all' ? overallDist[venue] : (rows[0] && rows[0].dist ? rows[0].dist : overallDist[venue]);
       return {
         label: venue === 'home' ? 'Home teams' : 'Visiting teams',
         color: venue === 'home' ? 'var(--accent)' : 'var(--secondary)',
@@ -510,7 +515,6 @@ function initSeasonSync(seasons, overallDist, trendApi, restApi) {
         avg_pts: wAvg('avg_pts'),
         avg_fg_pct: wAvg('avg_fg_pct'),
         avg_turnovers: wAvg('avg_turnovers'),
-        dist,
       };
     };
 
@@ -533,41 +537,97 @@ function initSeasonSync(seasons, overallDist, trendApi, restApi) {
     bars.select('.hbar-fill')
       .style('background', d => d.color)
       .transition()
-      .duration(280)
+      .duration(260)
       .style('width', d => d.win_pct.toFixed(1) + '%');
     bars.select('.hbar-val').text(d => d.win_pct.toFixed(1) + '%');
 
     const titleScope = val === 'all' ? 'Across 2017–2026' : `In ${val}`;
+    const gapPp = (home.win_pct - away.win_pct).toFixed(1);
     d3.select('#hbarNote').html(
-      `${titleScope} (<strong>${d3.format(',')(home.games)}</strong> games), home teams outscored visitors by <strong>${fmtSigned(home.avg_margin, 1)} pts</strong> per game.`
+      `${titleScope} (<strong>${d3.format(',')(home.games)}</strong> games), home teams hold a <strong>+${gapPp} pp</strong> win-rate edge and outscore visitors by <strong>${fmtSigned(home.avg_margin, 1)} pts</strong>.`
     );
 
-    d3.select('#splitMetrics').html(metricSpecs.map(spec => `
-      <div class="metric-item">
-        <span class="metric-item-label">${spec.label}</span>
-        <div class="metric-item-vals">
-          <b class="tone-accent num">${spec.fmtAvg(home[spec.avgKey])}</b>
-          <span class="num">${spec.fmtSub(away[spec.avgKey])}</span>
-        </div>
-        ${renderDistBar(spec, home.dist[spec.key], away.dist[spec.key])}
-      </div>
-    `).join(''));
+    const dist = boxDistributions[val] || boxDistributions.all;
+    const hDist = dist.home;
+    const aDist = dist.away;
 
-    if (trendApi && trendApi.highlightSeason) {
-      trendApi.highlightSeason(val);
-    }
-    if (restApi && restApi.setSeason) {
-      restApi.setSeason(val);
-    }
+    d3.select('#splitMetrics').html(`
+      <div class="metric-item">
+        <div class="metric-item-top">
+          <span class="metric-item-label">Scoring margin</span>
+          <span class="metric-item-ci num">&plusmn;${hDist.margin.ci95.toFixed(2)} Ci</span>
+        </div>
+        <div class="metric-item-vals">
+          <b class="tone-accent num">${fmtSigned(home.avg_margin, 1)}</b>
+          <span class="num">vs. ${fmtSigned(away.avg_margin, 1)} away</span>
+        </div>
+        ${renderDistributionStrip(hDist.margin, aDist.margin, [-35, 35], v => fmtSigned(v, 0))}
+      </div>
+      <div class="metric-item">
+        <div class="metric-item-top">
+          <span class="metric-item-label">Points per game</span>
+          <span class="metric-item-ci num">&plusmn;${hDist.pts.ci95.toFixed(2)} Ci</span>
+        </div>
+        <div class="metric-item-vals">
+          <b class="tone-accent num">${home.avg_pts.toFixed(1)}</b>
+          <span class="num">vs. ${away.avg_pts.toFixed(1)} away</span>
+        </div>
+        ${renderDistributionStrip(hDist.pts, aDist.pts, [40, 95], v => v.toFixed(0))}
+      </div>
+      <div class="metric-item">
+        <div class="metric-item-top">
+          <span class="metric-item-label">Field goal %</span>
+          <span class="metric-item-ci num">&plusmn;${hDist.fg_pct.ci95.toFixed(2)}% Ci</span>
+        </div>
+        <div class="metric-item-vals">
+          <b class="tone-accent num">${home.avg_fg_pct.toFixed(1)}%</b>
+          <span class="num">vs. ${away.avg_fg_pct.toFixed(1)}% away</span>
+        </div>
+        ${renderDistributionStrip(hDist.fg_pct, aDist.fg_pct, [25, 60], v => v.toFixed(0) + '%')}
+      </div>
+      <div class="metric-item">
+        <div class="metric-item-top">
+          <span class="metric-item-label">Turnovers / game</span>
+          <span class="metric-item-ci num">&plusmn;${hDist.turnovers.ci95.toFixed(2)} Ci</span>
+        </div>
+        <div class="metric-item-vals">
+          <b class="tone-accent num">${home.avg_turnovers.toFixed(1)}</b>
+          <span class="num">vs. ${away.avg_turnovers.toFixed(1)} away</span>
+        </div>
+        ${renderDistributionStrip(hDist.turnovers, aDist.turnovers, [6, 28], v => v.toFixed(0))}
+      </div>
+    `);
   }
 
-  selectors.forEach(sel => {
-    sel.on('change', function () {
-      renderAllForSeason(this.value);
+  function setGlobalSeason(val) {
+    const key = String(val);
+    d3.select('#seasonPick').property('value', key);
+    d3.select('#restSeasonPick').property('value', key);
+    d3.selectAll('#seasonQuickPills button').attr('aria-pressed', function () {
+      return this.dataset.season === key ? 'true' : 'false';
     });
+
+    renderSplit(key);
+    if (trendApi && trendApi.highlightSeason) trendApi.highlightSeason(key);
+
+    const rData = restBySeason[key] || restBySeason.all;
+    restApi.updateData({
+      restRaw: rData.rest,
+      detailRaw: rData.restDetail,
+      venueRaw: rData.restVenue,
+      matchupsRaw: rData.restMatchups,
+      matrixRaw: rData.restMatrix,
+      seasonLabel: key === 'all' ? '2017–2026' : key,
+    });
+  }
+
+  d3.select('#seasonPick').on('change', function () { setGlobalSeason(this.value); });
+  d3.select('#restSeasonPick').on('change', function () { setGlobalSeason(this.value); });
+  d3.selectAll('#seasonQuickPills button').on('click', function () {
+    setGlobalSeason(this.dataset.season);
   });
 
-  renderAllForSeason('all');
+  setGlobalSeason('all');
 }
 
 function drawTrendCharts(seasons) {
@@ -580,35 +640,32 @@ function drawTrendCharts(seasons) {
     away: away[i] ? away[i].win_pct : 100 - h.win_pct,
   }));
 
-  const first = home[0];
-  const last = home[home.length - 1];
-  if (first && last) {
-    d3.select('#trendsDriverNote').html(
-      `<strong>Why did scoring margin widen (+${first.avg_margin.toFixed(1)} to +${last.avg_margin.toFixed(1)})?</strong> ` +
-      `Combined scoring rose from <strong>${first.avg_combined_pts.toFixed(1)}</strong> to <strong>${last.avg_combined_pts.toFixed(1)} pts/game</strong> ` +
-      `(pace climbed from ${first.avg_fga.toFixed(1)} to ${last.avg_fga.toFixed(1)} FGA/team), and 15+ point home blowouts increased from ` +
-      `<strong>${first.blowout_15_pct.toFixed(1)}%</strong> of home games in ${first.season} to <strong>${last.blowout_15_pct.toFixed(1)}%</strong> in ${last.season}.`
-    );
-  }
-
   const W = 820;
-  const m = { top: 24, right: 92, bottom: 32, left: 48 };
+  const m = { top: 30, right: 94, bottom: 32, left: 48 };
 
-  const H1 = 272;
+  const H1 = 270;
   const svg1 = d3.select('#winRateChart');
   const x = d3.scaleBand().domain(years).range([m.left, W - m.right]).padding(0.24);
   const xCenter = s => x(s) + x.bandwidth() / 2;
-  const y1 = d3.scaleLinear().domain([30, 72]).range([H1 - m.bottom, m.top]);
+  const y1 = d3.scaleLinear().domain([32, 72]).range([H1 - m.bottom, m.top]);
 
-  // Subtle 2020 COVID tournament cancellation band
-  if (years.includes(2020)) {
+  // 2020 subtle vertical band (tournaments canceled March 2020)
+  if (x(2020) !== undefined) {
     svg1.append('rect')
-      .attr('x', x(2020) - 4)
-      .attr('width', x.bandwidth() + 8)
+      .attr('x', x(2020))
       .attr('y', m.top)
+      .attr('width', x.bandwidth())
       .attr('height', H1 - m.top - m.bottom)
       .attr('fill', '#EFEAE0')
-      .attr('opacity', 0.8);
+      .attr('opacity', 0.65);
+
+    svg1.append('text')
+      .attr('x', xCenter(2020))
+      .attr('y', m.top - 10)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', 10.5)
+      .attr('fill', 'var(--muted)')
+      .text('2020: Mar. tourney canceled');
   }
 
   const highlightBand = svg1.append('rect')
@@ -643,7 +700,7 @@ function drawTrendCharts(seasons) {
   svg1.append('path')
     .datum(paired)
     .attr('fill', 'var(--accent-soft)')
-    .attr('fill-opacity', 0.75)
+    .attr('fill-opacity', 0.72)
     .attr('d', gapArea);
 
   svg1.append('g')
@@ -680,7 +737,7 @@ function drawTrendCharts(seasons) {
     .attr('cy', d => y1(d.win_pct))
     .attr('r', 4)
     .attr('fill', 'var(--secondary)')
-    .on('mousemove', (e, d) => showTip(e, `<strong>${d.season} &middot; Away</strong><br>Win rate: ${d.win_pct.toFixed(1)}%<br>${d3.format(',')(d.games)} games`))
+    .on('mousemove', (e, d) => showTip(e, `<strong>${d.season} &middot; Away</strong><br>Win rate: ${d.win_pct.toFixed(1)}%<br>Avg pts: ${d.avg_pts.toFixed(1)} &middot; ${d3.format(',')(d.games)} games`))
     .on('mouseleave', hideTip);
 
   const homePts = svg1.selectAll('circle.home-pt')
@@ -693,19 +750,20 @@ function drawTrendCharts(seasons) {
     .attr('fill', 'var(--accent)')
     .attr('stroke', 'var(--paper)')
     .attr('stroke-width', 1.5)
-    .on('mousemove', (e, d) => showTip(e, `<strong>${d.season} &middot; Home</strong><br>Win rate: ${d.win_pct.toFixed(1)}%<br>Avg margin: ${fmtSigned(d.avg_margin, 1, ' pts')}<br>${d3.format(',')(d.games)} games`))
+    .on('mousemove', (e, d) => showTip(e, `<strong>${d.season} &middot; Home</strong><br>Win rate: ${d.win_pct.toFixed(1)}%<br>Avg margin: ${fmtSigned(d.avg_margin, 1, ' pts')} (${d.avg_pts.toFixed(1)}–${d.opp_pts.toFixed(1)})<br>${d3.format(',')(d.games)} games`))
     .on('mouseleave', hideTip);
 
-  if (last) {
+  const lastHome = home[home.length - 1];
+  const lastAway = away[away.length - 1];
+  if (lastHome) {
     svg1.append('text')
-      .attr('x', xCenter(last.season) + 10)
-      .attr('y', y1(last.win_pct) + 4)
+      .attr('x', xCenter(lastHome.season) + 10)
+      .attr('y', y1(lastHome.win_pct) + 4)
       .attr('font-size', 12)
       .attr('font-weight', 600)
       .attr('fill', 'var(--accent)')
-      .text(`Home ${last.win_pct.toFixed(1)}%`);
+      .text(`Home ${lastHome.win_pct.toFixed(1)}%`);
   }
-  const lastAway = away[away.length - 1];
   if (lastAway) {
     svg1.append('text')
       .attr('x', xCenter(lastAway.season) + 10)
@@ -716,28 +774,17 @@ function drawTrendCharts(seasons) {
       .text(`Away ${lastAway.win_pct.toFixed(1)}%`);
   }
 
-  if (years.includes(2020)) {
-    svg1.append('text')
-      .attr('x', xCenter(2020))
-      .attr('y', H1 - m.bottom - 8)
-      .attr('text-anchor', 'middle')
-      .attr('font-size', 10.5)
-      .attr('font-weight', 500)
-      .attr('fill', 'var(--muted)')
-      .text('2020: Mar. canceled');
-  }
-
   const s2021 = home.find(d => d.season === 2021);
   if (s2021) {
     svg1.append('line')
       .attr('x1', xCenter(2021))
       .attr('x2', xCenter(2021))
       .attr('y1', y1(s2021.win_pct) - 8)
-      .attr('y2', y1(s2021.win_pct) - 30)
+      .attr('y2', y1(s2021.win_pct) - 28)
       .attr('stroke', 'var(--muted)');
     svg1.append('text')
       .attr('x', xCenter(2021))
-      .attr('y', y1(s2021.win_pct) - 36)
+      .attr('y', y1(s2021.win_pct) - 34)
       .attr('text-anchor', 'middle')
       .attr('font-size', 11.5)
       .attr('font-weight', 600)
@@ -745,19 +792,19 @@ function drawTrendCharts(seasons) {
       .text(`2021 empty arenas (${s2021.win_pct.toFixed(1)}%)`);
   }
 
-  const H2 = 220;
+  const H2 = 215;
   const svg2 = d3.select('#marginChart');
   const maxMargin = d3.max(home, d => d.avg_margin) || 10;
-  const y2 = d3.scaleLinear().domain([0, Math.ceil(maxMargin + 2.5)]).range([H2 - m.bottom, m.top]);
+  const y2 = d3.scaleLinear().domain([0, Math.ceil(maxMargin + 2)]).range([H2 - m.bottom, m.top]);
 
-  if (years.includes(2020)) {
+  if (x(2020) !== undefined) {
     svg2.append('rect')
-      .attr('x', x(2020) - 4)
-      .attr('width', x.bandwidth() + 8)
+      .attr('x', x(2020))
       .attr('y', m.top)
+      .attr('width', x.bandwidth())
       .attr('height', H2 - m.top - m.bottom)
       .attr('fill', '#EFEAE0')
-      .attr('opacity', 0.7);
+      .attr('opacity', 0.65);
   }
 
   svg2.append('g')
@@ -790,7 +837,7 @@ function drawTrendCharts(seasons) {
     .attr('height', d => y2(0) - y2(d.avg_margin))
     .attr('rx', 3)
     .attr('fill', 'var(--ink)')
-    .on('mousemove', (e, d) => showTip(e, `<strong>${d.season} home margin</strong><br>${fmtSigned(d.avg_margin, 1, ' pts/game')}<br>Avg score: ${d.avg_pts.toFixed(1)} &ndash; ${d.opp_pts.toFixed(1)}<br>15+ pt home wins: ${d.blowout_15_pct.toFixed(1)}%`))
+    .on('mousemove', (e, d) => showTip(e, `<strong>${d.season} home margin</strong><br>${fmtSigned(d.avg_margin, 1, ' pts/game')}<br>Avg score: ${d.avg_pts.toFixed(1)} &ndash; ${d.opp_pts.toFixed(1)}<br>Home Fg%: ${d.avg_fg_pct.toFixed(1)}%`))
     .on('mouseleave', hideTip);
 
   svg2.selectAll('text.margin-val')
@@ -805,20 +852,10 @@ function drawTrendCharts(seasons) {
     .attr('fill', 'var(--ink)')
     .text(d => '+' + d.avg_margin.toFixed(1));
 
-  if (first && last) {
-    svg2.append('text')
-      .attr('x', m.left + 6)
-      .attr('y', m.top + 8)
-      .attr('font-size', 11)
-      .attr('font-weight', 500)
-      .attr('fill', 'var(--muted)')
-      .text(`Avg home scoring margin (+${first.avg_margin.toFixed(1)} in ${first.season} → +${last.avg_margin.toFixed(1)} in ${last.season})`);
-  }
-
   function highlightSeason(val) {
     if (val === 'all') {
       highlightBand.attr('opacity', 0);
-      marginBars.attr('fill', d => (d.season === last.season ? 'var(--accent)' : 'var(--ink)'));
+      marginBars.attr('fill', d => (d.season === home[home.length - 1].season ? 'var(--accent)' : 'var(--ink)'));
       homePts.attr('r', 4.8);
       awayPts.attr('r', 4);
     } else {
@@ -833,162 +870,22 @@ function drawTrendCharts(seasons) {
   return { highlightSeason };
 }
 
-function initTeamExplorer(teams) {
+function initTeamExplorer(teams, conferences) {
   if (!teams.length) {
     d3.select('#teamPanel').html('<p class="chapter-desc" style="margin:0">No programs met the 20 home and 20 away game threshold.</p>');
     return;
   }
 
-  const conferences = [...new Set(teams.map(t => t.conference))].sort((a, b) => d3.ascending(a, b));
-  const confSelect = d3.select('#conferencePick');
-  confSelect.append('option').attr('value', 'all').text(`All conferences (${conferences.length})`);
-  conferences.forEach(c => {
-    const count = teams.filter(t => t.conference === c).length;
-    confSelect.append('option').attr('value', c).text(`${c} (${count})`);
+  const confPick = d3.select('#conferencePick');
+  (conferences || []).forEach(c => {
+    confPick.append('option').attr('value', c.short).text(`${c.short} (${c.count})`);
   });
 
   const svg = d3.select('#teamChart');
-  const W = 700;
-  const H = 470;
-  const m = { top: 24, right: 32, bottom: 48, left: 56 };
-
-  const x = d3.scaleLinear().domain([0, 100]).range([m.left, W - m.right]);
-  const y = d3.scaleLinear().domain([0, 100]).range([H - m.bottom, m.top]);
-
-  // Subtle background grid
-  svg.append('g')
-    .selectAll('line.grid-x')
-    .data([20, 40, 60, 80])
-    .join('line')
-    .attr('class', 'grid-line')
-    .attr('x1', d => x(d)).attr('x2', d => x(d))
-    .attr('y1', m.top).attr('y2', H - m.bottom);
-
-  svg.append('g')
-    .selectAll('line.grid-y')
-    .data([20, 40, 60, 80])
-    .join('line')
-    .attr('class', 'grid-line')
-    .attr('x1', m.left).attr('x2', W - m.right)
-    .attr('y1', d => y(d)).attr('y2', d => y(d));
-
-  // Region watermarks
-  const regions = [
-    { ax: 14, hm: 84, text: 'HOME-RELIANT', sub: 'Strong at home, tough on road' },
-    { ax: 82, hm: 92, text: 'DOMINANT', sub: 'Win almost everywhere' },
-    { ax: 14, hm: 16, text: 'STRUGGLING', sub: 'Low win % in both venues' },
-  ];
-  regions.forEach(r => {
-    svg.append('text')
-      .attr('x', x(r.ax))
-      .attr('y', y(r.hm))
-      .attr('text-anchor', r.ax > 50 ? 'middle' : 'start')
-      .attr('font-size', 10)
-      .attr('font-weight', 700)
-      .attr('letter-spacing', '0.06em')
-      .attr('fill', '#A59E92')
-      .text(r.text);
-  });
-
-  // Diagonal y = x parity line
-  svg.append('line')
-    .attr('x1', x(0)).attr('y1', y(0))
-    .attr('x2', x(100)).attr('y2', y(100))
-    .attr('stroke', 'var(--ink)')
-    .attr('stroke-width', 1.4)
-    .attr('stroke-dasharray', '5 4');
-
-  svg.append('text')
-    .attr('x', x(84))
-    .attr('y', y(79))
-    .attr('font-size', 11)
-    .attr('font-weight', 600)
-    .attr('fill', 'var(--ink)')
-    .text('y = x (0 pp parity)');
-
-  // Iso-edge lines (+15 pp, +30 pp, and median)
+  const W = 1120;
   const median = d3.median(teams, d => d.home_advantage);
-  const isoLines = [
-    { offset: 15, label: '+15 pp', stroke: 'var(--border)', dash: '3 3', weight: 1.2 },
-    { offset: 30, label: '+30 pp', stroke: 'var(--border)', dash: '3 3', weight: 1.2 },
-    { offset: median, label: `Median ${fmtSigned(median, 1, ' pp')}`, stroke: 'var(--accent)', dash: '2 3', weight: 1.4 },
-  ];
-  isoLines.forEach(line => {
-    const x1Val = Math.max(0, -line.offset);
-    const x2Val = Math.min(100, 100 - line.offset);
-    svg.append('line')
-      .attr('x1', x(x1Val)).attr('y1', y(x1Val + line.offset))
-      .attr('x2', x(x2Val)).attr('y2', y(x2Val + line.offset))
-      .attr('stroke', line.stroke)
-      .attr('stroke-width', line.weight)
-      .attr('stroke-dasharray', line.dash);
 
-    const lx = Math.max(6, Math.min(80, 72 - line.offset));
-    svg.append('text')
-      .attr('x', x(lx))
-      .attr('y', y(lx + line.offset) - 5)
-      .attr('font-size', 10.5)
-      .attr('font-weight', line.stroke === 'var(--accent)' ? 600 : 500)
-      .attr('fill', line.stroke === 'var(--accent)' ? 'var(--accent)' : 'var(--muted)')
-      .text(line.label);
-  });
-
-  // Axes
-  svg.append('g')
-    .attr('class', 'axis')
-    .attr('transform', `translate(0,${H - m.bottom})`)
-    .call(d3.axisBottom(x).tickValues([0, 20, 40, 60, 80, 100]).tickFormat(d => d + '%'));
-
-  svg.append('g')
-    .attr('class', 'axis')
-    .attr('transform', `translate(${m.left},0)`)
-    .call(d3.axisLeft(y).tickValues([0, 20, 40, 60, 80, 100]).tickFormat(d => d + '%'));
-
-  svg.append('text')
-    .attr('x', (m.left + W - m.right) / 2)
-    .attr('y', H - 8)
-    .attr('text-anchor', 'middle')
-    .attr('font-size', 12)
-    .attr('font-weight', 500)
-    .attr('fill', 'var(--muted)')
-    .text('Away win rate (%) →');
-
-  svg.append('text')
-    .attr('transform', 'rotate(-90)')
-    .attr('x', -(m.top + H - m.bottom) / 2)
-    .attr('y', 16)
-    .attr('text-anchor', 'middle')
-    .attr('font-size', 12)
-    .attr('font-weight', 500)
-    .attr('fill', 'var(--muted)')
-    .text('Home win rate (%) →');
-
-  const dotLayer = svg.append('g');
-  const dots = dotLayer.selectAll('circle.dot')
-    .data(teams)
-    .join('circle')
-    .attr('class', 'dot')
-    .attr('cx', d => x(d.away_win_pct))
-    .attr('cy', d => y(d.home_win_pct))
-    .attr('r', 4.6)
-    .attr('fill', d => d.team_color)
-    .attr('fill-opacity', 0.88)
-    .attr('stroke', 'var(--paper)')
-    .attr('stroke-width', 1)
-    .on('mousemove', (e, d) => {
-      showTip(
-        e,
-        `<strong>${d.team_location}</strong> <span style="opacity:0.75">(${d.conference})</span><br>` +
-          `Home edge: <strong>${fmtSigned(d.home_advantage, 1, ' pp')}</strong><br>` +
-          `Home: ${d.home_win_pct.toFixed(1)}% (${d.home_games} gms) &middot; Away: ${d.away_win_pct.toFixed(1)}% (${d.away_games} gms)<br>` +
-          `Overall: ${d.overall_win_pct.toFixed(1)}%`
-      );
-    })
-    .on('mouseleave', hideTip)
-    .on('click', (e, d) => selectTeam(d));
-
-  const selectedLabelG = svg.append('g').style('pointer-events', 'none');
-
+  let chartView = 'scatter';
   let selectedTeam = null;
   let activeFilter = 'all';
   let activeConference = 'all';
@@ -997,74 +894,326 @@ function initTeamExplorer(teams) {
   let showAllRows = false;
   let searchQuery = '';
 
-  function matchesSearch(name, query) {
-    return name.toLowerCase().includes(query.toLowerCase());
-  }
+  let dots = null;
+  let connectorLine = null;
+  let connectorBase = null;
+  let selectedPill = null;
+  let xScatter = null;
+  let yScatter = null;
+
+  // Precompute 1D beeswarm coordinates once so switching views is instant
+  const swarmW = W;
+  const swarmH = 300;
+  const swarmM = { top: 34, right: 32, bottom: 44, left: 32 };
+  const xSwarm = d3.scaleLinear()
+    .domain(d3.extent(teams, d => d.home_advantage))
+    .nice()
+    .range([swarmM.left, swarmW - swarmM.right]);
+  const sim = d3.forceSimulation(teams)
+    .force('x', d3.forceX(d => xSwarm(d.home_advantage)).strength(1))
+    .force('y', d3.forceY((swarmH - swarmM.bottom + swarmM.top) / 2).strength(0.08))
+    .force('collide', d3.forceCollide(4.8))
+    .stop();
+  for (let i = 0; i < 140; i++) sim.tick();
+  teams.forEach(t => { t.swarmX = t.x; t.swarmY = t.y; });
 
   function matchesFilters(t) {
+    if (activeConference !== 'all' && t.conference_short_name !== activeConference) return false;
     if (activeFilter === 'top_edge' && t.home_advantage < 15) return false;
     if (activeFilter === 'negative' && t.home_advantage >= 15) return false;
     if (activeFilter === 'elite' && t.overall_win_pct < 65) return false;
-    if (activeConference !== 'all' && t.conference !== activeConference) return false;
-    if (searchQuery && !matchesSearch(t.team_location, searchQuery)) return false;
+    if (searchQuery && !startsWithSearch(t.team_location, searchQuery)) return false;
     return true;
   }
 
-  function updateScatterState() {
-    const filteredSet = new Set(teams.filter(matchesFilters));
-    dots
-      .attr('fill-opacity', d => {
-        if (d === selectedTeam) return 1;
-        return filteredSet.has(d) ? 0.9 : 0.12;
-      })
-      .attr('r', d => {
-        if (d === selectedTeam) return 7.4;
-        if ((searchQuery || activeConference !== 'all' || activeFilter !== 'all') && filteredSet.has(d)) return 5.4;
-        return 4.4;
-      })
-      .attr('stroke', d => (d === selectedTeam ? 'var(--ink)' : 'var(--paper)'))
-      .attr('stroke-width', d => (d === selectedTeam ? 2.2 : 1));
+  function renderTeamChart() {
+    svg.html('');
 
-    dots.filter(d => filteredSet.has(d)).raise();
-    if (selectedTeam) {
-      dots.filter(d => d === selectedTeam).raise();
-      selectedLabelG.html('');
-      const cx = x(selectedTeam.away_win_pct);
-      const cy = y(selectedTeam.home_win_pct);
-      const alignRight = selectedTeam.away_win_pct > 70;
-      selectedLabelG.append('text')
-        .attr('x', alignRight ? cx - 10 : cx + 10)
-        .attr('y', cy + 4)
-        .attr('text-anchor', alignRight ? 'end' : 'start')
-        .attr('font-size', 11.5)
-        .attr('font-weight', 700)
-        .attr('fill', 'var(--ink)')
-        .attr('stroke', 'var(--paper)')
-        .attr('stroke-width', 3)
-        .attr('paint-order', 'stroke')
-        .text(`${selectedTeam.team_location} (${fmtSigned(selectedTeam.home_advantage, 1, ' pp')})`);
+    if (chartView === 'scatter') {
+      const H = 430;
+      const m = { top: 24, right: 36, bottom: 48, left: 64 };
+      svg.attr('viewBox', `0 0 ${W} ${H}`);
+
+      xScatter = d3.scaleLinear().domain([0, 100]).range([m.left, W - m.right]);
+      yScatter = d3.scaleLinear().domain([0, 100]).range([H - m.bottom, m.top]);
+
+      // Soft warm tint above parity line (Home > Away)
+      svg.append('polygon')
+        .attr('points', `${xScatter(0)},${yScatter(0)} ${xScatter(0)},${yScatter(100)} ${xScatter(100)},${yScatter(100)}`)
+        .attr('fill', '#FAF1EB')
+        .attr('opacity', 0.45);
+
+      // Subtle light gridlines (25, 50, 75 only - no heavy crosshairs)
+      svg.append('g')
+        .selectAll('line.hgrid')
+        .data([25, 50, 75])
+        .join('line')
+        .attr('class', 'grid-line')
+        .attr('x1', m.left).attr('x2', W - m.right)
+        .attr('y1', d => yScatter(d)).attr('y2', d => yScatter(d));
+
+      svg.append('g')
+        .selectAll('line.vgrid')
+        .data([25, 50, 75])
+        .join('line')
+        .attr('class', 'grid-line')
+        .attr('x1', d => xScatter(d)).attr('x2', d => xScatter(d))
+        .attr('y1', m.top).attr('y2', H - m.bottom);
+
+      // Single clean y = x parity line
+      svg.append('line')
+        .attr('x1', xScatter(0)).attr('y1', yScatter(0))
+        .attr('x2', xScatter(100)).attr('y2', yScatter(100))
+        .attr('stroke', 'var(--ink)')
+        .attr('stroke-width', 1.6)
+        .attr('stroke-dasharray', '6 4')
+        .attr('opacity', 0.55);
+
+      // Clean corner cues in empty whitespace only (no crossing mid-chart text)
+      svg.append('text')
+        .attr('x', xScatter(4)).attr('y', yScatter(93))
+        .attr('font-size', 11.5).attr('font-weight', 600).attr('fill', 'var(--accent)')
+        .text('Stronger at home (above line)');
+
+      svg.append('text')
+        .attr('x', xScatter(96)).attr('y', yScatter(7))
+        .attr('text-anchor', 'end')
+        .attr('font-size', 11.5).attr('font-weight', 500).attr('fill', 'var(--secondary)')
+        .text('Better on the road (below line)');
+
+      svg.append('text')
+        .attr('x', xScatter(98)).attr('y', yScatter(80))
+        .attr('text-anchor', 'end')
+        .attr('font-size', 11).attr('font-weight', 600).attr('fill', 'var(--muted)')
+        .text('Parity (Home = Away)');
+
+      // Axes
+      svg.append('g')
+        .attr('class', 'axis')
+        .attr('transform', `translate(0,${H - m.bottom})`)
+        .call(d3.axisBottom(xScatter).tickValues([0, 25, 50, 75, 100]).tickFormat(d => d + '%'));
+
+      svg.append('g')
+        .attr('class', 'axis')
+        .attr('transform', `translate(${m.left},0)`)
+        .call(d3.axisLeft(yScatter).tickValues([0, 25, 50, 75, 100]).tickFormat(d => d + '%'));
+
+      svg.append('text')
+        .attr('x', (m.left + W - m.right) / 2).attr('y', H - 10)
+        .attr('text-anchor', 'middle')
+        .attr('font-size', 12.5).attr('font-weight', 500).attr('fill', 'var(--muted)')
+        .text('Away win rate (%)');
+
+      svg.append('text')
+        .attr('transform', 'rotate(-90)')
+        .attr('x', -(m.top + H - m.bottom) / 2).attr('y', 18)
+        .attr('text-anchor', 'middle')
+        .attr('font-size', 12.5).attr('font-weight', 500).attr('fill', 'var(--muted)')
+        .text('Home win rate (%)');
+
+      // Connector showing selected team's drop to parity line
+      connectorLine = svg.append('line')
+        .attr('stroke', 'var(--accent)')
+        .attr('stroke-width', 1.8)
+        .attr('stroke-dasharray', '3 3')
+        .attr('hidden', true);
+
+      connectorBase = svg.append('circle')
+        .attr('r', 3.5)
+        .attr('fill', 'var(--paper)')
+        .attr('stroke', 'var(--accent)')
+        .attr('stroke-width', 1.8)
+        .attr('hidden', true);
+
+      dots = svg.append('g')
+        .selectAll('circle')
+        .data(teams)
+        .join('circle')
+        .attr('class', 'dot')
+        .attr('cx', d => xScatter(d.away_win_pct))
+        .attr('cy', d => yScatter(d.home_win_pct))
+        .attr('r', 4.4)
+        .attr('fill', d => d.team_color)
+        .attr('fill-opacity', 0.86)
+        .attr('stroke', '#FFFFFF')
+        .attr('stroke-width', 0.85)
+        .on('mousemove', (e, d) => {
+          showTip(
+            e,
+            `<strong>${d.team_location}</strong> (${d.conference_short_name})<br>` +
+              `Home edge: <strong>${fmtSigned(d.home_advantage, 1, ' pp')}</strong><br>` +
+              `Home: ${d.home_win_pct.toFixed(1)}% &middot; Away: ${d.away_win_pct.toFixed(1)}%`
+          );
+        })
+        .on('mouseleave', hideTip)
+        .on('click', (e, d) => selectTeam(d));
+
+      d3.select('#teamChartGuide').html(
+        '<span class="chart-guide-item"><i class="guide-dash"></i>Dashed diagonal = equal home &amp; away win rate (0 pp)</span>' +
+        '<span class="chart-guide-item"><i class="guide-arrow"></i>Height above diagonal = home-court edge (+pp)</span>'
+      );
     } else {
-      selectedLabelG.html('');
+      svg.attr('viewBox', `0 0 ${swarmW} ${swarmH}`);
+      connectorLine = null;
+      connectorBase = null;
+
+      if (xSwarm.domain()[0] <= 0 && xSwarm.domain()[1] >= 0) {
+        svg.append('line')
+          .attr('x1', xSwarm(0)).attr('x2', xSwarm(0))
+          .attr('y1', swarmM.top).attr('y2', swarmH - swarmM.bottom)
+          .attr('stroke', 'var(--border)')
+          .attr('stroke-width', 1.5);
+        svg.append('text')
+          .attr('x', xSwarm(0)).attr('y', swarmM.top - 10)
+          .attr('text-anchor', 'middle')
+          .attr('font-size', 11).attr('fill', 'var(--muted)')
+          .text('0 pp parity');
+      }
+
+      svg.append('line')
+        .attr('class', 'ref-line')
+        .attr('x1', xSwarm(median)).attr('x2', xSwarm(median))
+        .attr('y1', swarmM.top).attr('y2', swarmH - swarmM.bottom);
+      svg.append('text')
+        .attr('x', xSwarm(median)).attr('y', swarmM.top - 10)
+        .attr('text-anchor', 'middle')
+        .attr('font-size', 11.5).attr('font-weight', 600).attr('fill', 'var(--ink)')
+        .text(`Median ${fmtSigned(median, 1, ' pp')}`);
+
+      svg.append('g')
+        .attr('class', 'axis')
+        .attr('transform', `translate(0,${swarmH - swarmM.bottom})`)
+        .call(d3.axisBottom(xSwarm).tickFormat(d => fmtSigned(d, 0)));
+
+      svg.append('text')
+        .attr('x', swarmW / 2).attr('y', swarmH - 8)
+        .attr('text-anchor', 'middle')
+        .attr('font-size', 12).attr('fill', 'var(--muted)')
+        .text('Home win rate minus away win rate (percentage points)');
+
+      dots = svg.append('g')
+        .selectAll('circle')
+        .data(teams)
+        .join('circle')
+        .attr('class', 'dot')
+        .attr('cx', d => d.swarmX)
+        .attr('cy', d => d.swarmY)
+        .attr('r', 4.4)
+        .attr('fill', d => d.team_color)
+        .attr('fill-opacity', 0.88)
+        .attr('stroke', '#FFFFFF')
+        .attr('stroke-width', 0.8)
+        .on('mousemove', (e, d) => {
+          showTip(
+            e,
+            `<strong>${d.team_location}</strong> (${d.conference_short_name})<br>` +
+              `Home edge: <strong>${fmtSigned(d.home_advantage, 1, ' pp')}</strong><br>` +
+              `Home: ${d.home_win_pct.toFixed(1)}% &middot; Away: ${d.away_win_pct.toFixed(1)}%`
+          );
+        })
+        .on('mouseleave', hideTip)
+        .on('click', (e, d) => selectTeam(d));
+
+      d3.select('#teamChartGuide').html(
+        '<span class="chart-guide-item">Each dot is one program, positioned left-to-right by Home Win % minus Away Win %.</span>'
+      );
     }
 
-    const confLabel = activeConference === 'all' ? 'all conferences' : activeConference;
-    d3.select('#scatterScopeNote').text(
-      `Highlighting ${filteredSet.size} of ${teams.length} qualified programs (${confLabel}).`
-    );
+    selectedPill = svg.append('g').attr('pointer-events', 'none').attr('hidden', true);
+    selectedPill.append('rect')
+      .attr('rx', 5)
+      .attr('fill', 'var(--ink)')
+      .attr('opacity', 0.92);
+    selectedPill.append('text')
+      .attr('font-size', 11.5)
+      .attr('font-weight', 600)
+      .attr('fill', '#FFFFFF');
+
+    updateScatterHighlight();
   }
+
+  function updateScatterHighlight() {
+    if (!dots) return;
+    dots.each(function (t) {
+      const el = d3.select(this);
+      const isSelected = selectedTeam && t === selectedTeam;
+      const inFilter = matchesFilters(t);
+      if (isSelected) {
+        el.raise()
+          .attr('r', 8.2)
+          .attr('fill-opacity', 1)
+          .attr('stroke', 'var(--ink)')
+          .attr('stroke-width', 2.2);
+      } else {
+        el.attr('r', searchQuery && inFilter ? 6.2 : 4.4)
+          .attr('fill-opacity', inFilter ? 0.86 : 0.1)
+          .attr('stroke', '#FFFFFF')
+          .attr('stroke-width', inFilter ? 0.85 : 0.4);
+      }
+    });
+
+    if (selectedTeam && selectedPill) {
+      const sx = chartView === 'scatter' ? xScatter(selectedTeam.away_win_pct) : selectedTeam.swarmX;
+      const sy = chartView === 'scatter' ? yScatter(selectedTeam.home_win_pct) : selectedTeam.swarmY;
+
+      if (chartView === 'scatter' && connectorLine && connectorBase) {
+        const yParity = yScatter(selectedTeam.away_win_pct);
+        connectorLine
+          .attr('hidden', null)
+          .attr('x1', sx).attr('y1', sy)
+          .attr('x2', sx).attr('y2', yParity);
+        connectorBase
+          .attr('hidden', null)
+          .attr('cx', sx).attr('cy', yParity);
+      }
+
+      const txt = `${selectedTeam.team_location} (${fmtSigned(selectedTeam.home_advantage, 1, ' pp')})`;
+      const textEl = selectedPill.select('text').text(txt);
+      const textLen = Math.max(90, txt.length * 6.5 + 18);
+      const placeLeft = sx > W - 260;
+      const px = placeLeft ? sx - textLen - 12 : sx + 12;
+      const py = Math.max(26, sy - 11);
+
+      selectedPill.attr('hidden', null).raise();
+      selectedPill.select('rect')
+        .attr('x', px)
+        .attr('y', py)
+        .attr('width', textLen)
+        .attr('height', 22);
+      textEl
+        .attr('x', px + 9)
+        .attr('y', py + 15);
+    } else {
+      if (connectorLine) connectorLine.attr('hidden', true);
+      if (connectorBase) connectorBase.attr('hidden', true);
+      if (selectedPill) selectedPill.attr('hidden', true);
+    }
+  }
+
+  d3.selectAll('#teamViewToggle button').on('click', function () {
+    chartView = this.dataset.view;
+    d3.selectAll('#teamViewToggle button').attr('aria-pressed', function () {
+      return this.dataset.view === chartView ? 'true' : 'false';
+    });
+    renderTeamChart();
+  });
+
+  renderTeamChart();
 
   function selectTeam(team) {
     selectedTeam = team;
-    updateScatterState();
+    updateScatterHighlight();
 
     d3.select('#teamPanel').html(`
       <div class="spotlight-grid">
         <div>
-          <span class="conf-badge">${team.conference_name}</span>
-          <h3>${team.team_location}</h3>
+          <div class="spotlight-title-row">
+            <h3>${team.team_location}</h3>
+            <span class="conf-pill" title="${team.conference_name}">${team.conference_short_name}</span>
+          </div>
           <p class="chapter-desc" style="margin:0">
             ${d3.format(',')(team.total_games)} regular-season games (${team.home_games} home, ${team.away_games} away).
-            Home edge is <strong>${fmtSigned(team.home_advantage, 1, ' pp')}</strong> compared with the ${fmtSigned(median, 1, ' pp')} median.
+            Home edge is <strong>${fmtSigned(team.home_advantage, 1, ' pp')}</strong> compared with the ${fmtSigned(median, 1, ' pp')} Division 1 median.
           </p>
         </div>
         <div class="spotlight-kpis">
@@ -1099,16 +1248,17 @@ function initTeamExplorer(teams) {
     return list;
   }
 
-  const maxAbsEdge = d3.max(teams, d => Math.abs(d.home_advantage)) || 50;
-
-  function appendBarCell(tr, text, pctWidth, toneClass, extraClass = '') {
-    const td = tr.append('td').attr('class', `num cell-bar-cell ${extraClass}`);
-    const wrap = td.append('div').attr('class', 'cell-bar-wrap');
-    wrap.append('span')
-      .attr('class', `cell-bar ${toneClass}`)
-      .style('width', `${Math.max(0, Math.min(100, pctWidth)).toFixed(1)}%`);
-    wrap.append('span').attr('class', 'cell-bar-val').text(text);
+  function appendBarCell(tr, labelText, pctWidth, fillColor, extraClass = '') {
+    const td = tr.append('td').attr('class', `num bar-cell ${extraClass}`);
+    td.append('span').text(labelText);
+    const track = td.append('div').attr('class', 'cell-bar-bg');
+    track.append('div')
+      .attr('class', 'cell-bar-fill')
+      .style('width', Math.max(0, Math.min(100, pctWidth)).toFixed(1) + '%')
+      .style('background', fillColor);
   }
+
+  const maxEdge = d3.max(teams, d => Math.abs(d.home_advantage)) || 46;
 
   function renderTable() {
     const filtered = getFilteredTeams();
@@ -1122,17 +1272,21 @@ function initTeamExplorer(teams) {
         .on('click', () => selectTeam(t));
 
       tr.append('td').attr('class', 'rank-cell align-left num').text(idx + 1);
-      tr.append('td').attr('class', 'align-left').style('font-weight', 600).text(t.team_location);
-      tr.append('td').attr('class', 'align-left conf-cell').text(t.conference);
+      const nameTd = tr.append('td').attr('class', 'align-left').style('font-weight', 600);
+      const wrap = nameTd.append('span').attr('class', 'team-cell-wrap');
+      wrap.append('i').attr('class', 'team-swatch').style('background', t.team_color);
+      wrap.append('span').text(t.team_location);
+
+      tr.append('td').attr('class', 'align-left').html(`<span class="conf-tag">${t.conference_short_name}</span>`);
       tr.append('td').attr('class', 'num').text(d3.format(',')(t.total_games));
       tr.append('td').attr('class', 'num').text(t.overall_win_pct.toFixed(1) + '%');
-      appendBarCell(tr, t.home_win_pct.toFixed(1) + '%', t.home_win_pct, 'bar-home');
-      appendBarCell(tr, t.away_win_pct.toFixed(1) + '%', t.away_win_pct, 'bar-away');
+      appendBarCell(tr, t.home_win_pct.toFixed(1) + '%', t.home_win_pct, 'var(--accent)');
+      appendBarCell(tr, t.away_win_pct.toFixed(1) + '%', t.away_win_pct, 'var(--secondary)');
       appendBarCell(
         tr,
         fmtSigned(t.home_advantage, 1, ' pp'),
-        (Math.abs(t.home_advantage) / maxAbsEdge) * 100,
-        t.home_advantage >= 0 ? 'bar-home' : 'bar-away',
+        (Math.abs(t.home_advantage) / maxEdge) * 100,
+        t.home_advantage >= 0 ? 'var(--accent)' : 'var(--secondary)',
         t.home_advantage >= 0 ? 'edge-pos' : 'edge-neg'
       );
       tr.append('td').attr('class', 'num').text(fmtSigned(t.avg_home_margin, 1));
@@ -1148,13 +1302,19 @@ function initTeamExplorer(teams) {
       .text(showAllRows ? 'Show top 15' : `Show all (${filtered.length})`);
   }
 
+  confPick.on('change', function () {
+    activeConference = this.value;
+    updateScatterHighlight();
+    renderTable();
+  });
+
   d3.selectAll('#teamLeaderboard th.sortable').on('click', function () {
     const key = this.dataset.key;
     if (sortKey === key) {
       sortDir = sortDir === 'desc' ? 'asc' : 'desc';
     } else {
       sortKey = key;
-      sortDir = (key === 'team_location' || key === 'conference') ? 'asc' : 'desc';
+      sortDir = (key === 'team_location' || key === 'conference_short_name') ? 'asc' : 'desc';
     }
     d3.selectAll('#teamLeaderboard th.sortable')
       .classed('is-sorted', false)
@@ -1171,13 +1331,7 @@ function initTeamExplorer(teams) {
     d3.selectAll('#teamFilterBtns button').attr('aria-pressed', function () {
       return this.dataset.filter === activeFilter ? 'true' : 'false';
     });
-    updateScatterState();
-    renderTable();
-  });
-
-  confSelect.on('change', function () {
-    activeConference = this.value;
-    updateScatterState();
+    updateScatterHighlight();
     renderTable();
   });
 
@@ -1189,6 +1343,9 @@ function initTeamExplorer(teams) {
   const results = d3.select('#teamResults');
   const byName = [...teams].sort((a, b) => d3.ascending(a.team_location, b.team_location));
   const searchInput = d3.select('#teamSearch');
+  function startsWithSearch(name, query) {
+    return name.toLowerCase().startsWith(query.toLowerCase());
+  }
 
   const closeResults = () => {
     results.attr('hidden', true).html('');
@@ -1197,7 +1354,7 @@ function initTeamExplorer(teams) {
 
   function updateSearchResults(query) {
     const matches = query
-      ? byName.filter(t => matchesSearch(t.team_location, query))
+      ? byName.filter(t => startsWithSearch(t.team_location, query))
       : byName;
     if (!matches.length) {
       results.attr('hidden', null).html('<li class="none" role="presentation">No matching team</li>');
@@ -1207,7 +1364,7 @@ function initTeamExplorer(teams) {
         .data(matches)
         .join('li')
         .attr('role', 'option')
-        .html(d => `<span>${d.team_location} <small style="color:var(--muted)">${d.conference}</small></span><em>${fmtSigned(d.home_advantage, 1, ' pp')}</em>`)
+        .html(d => `<span>${d.team_location}</span><em>${fmtSigned(d.home_advantage, 1, ' pp')}</em>`)
         .on('click', (e, d) => {
           searchInput.property('value', d.team_location);
           searchQuery = d.team_location;
@@ -1224,10 +1381,8 @@ function initTeamExplorer(teams) {
     if (!searchQuery) {
       selectedTeam = null;
     }
-
     const matches = updateSearchResults(searchQuery);
-    updateScatterState();
-
+    updateScatterHighlight();
     if (searchQuery && matches.length === 1) selectTeam(matches[0]);
     else renderTable();
   }
@@ -1255,12 +1410,12 @@ function initTeamExplorer(teams) {
     if (!e.target.closest('.search-wrap')) closeResults();
   });
 
-  const purdue = teams.find(t => t.team_location.toLowerCase().includes('purdue') && !t.team_location.toLowerCase().includes('fort wayne'));
+  const purdue = teams.find(t => t.team_location.toLowerCase().startsWith('purdue'));
   const fallback = [...teams].sort((a, b) => b.home_advantage - a.home_advantage)[0];
   if (purdue || fallback) {
     selectTeam(purdue || fallback);
   } else {
-    updateScatterState();
+    updateScatterHighlight();
     renderTable();
   }
 }

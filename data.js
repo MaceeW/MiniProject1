@@ -4,7 +4,7 @@
     ['1 day off', '1 day off'],
     ['2+ days off', '2+ days off'],
   ]);
-  const tier3Ranks = new Map([
+  const tier3Rank = new Map([
     ['Consecutive day', 0],
     ['1 day off', 1],
     ['2+ days off', 2],
@@ -15,16 +15,13 @@
     ['2-3 days', '2-3 days off'],
     ['4+ days', '4+ days off'],
   ]);
-  const diffOrder = [
-    'Home rested vs. Away B2B',
-    'Home 2+d vs. Away 1d',
-    'Even rest',
-    'Away 2+d vs. Home 1d',
-    'Away rested vs. Home B2B',
-  ];
 
   function round1(value) {
     return Math.sign(value) * Math.round(Math.abs(value) * 10) / 10;
+  }
+
+  function round2(value) {
+    return Math.sign(value) * Math.round(Math.abs(value) * 100) / 100;
   }
 
   function number(value, field, file, rowNumber) {
@@ -55,73 +52,18 @@
       points: 0,
       opponentPoints: 0,
       fga: 0,
-      fgaGames: 0,
-      blowouts15: 0,
     };
   }
 
-  function emptyDistBucket() {
-    return {
-      margins: [],
-      pts: [],
-      fgs: [],
-      tos: [],
-    };
-  }
-
-  function addGame(bucket, row, distBucket) {
-    const margin = row.score - row.opponentScore;
+  function addGame(bucket, row) {
     bucket.games++;
     bucket.wins += row.score > row.opponentScore ? 1 : 0;
-    bucket.margin += margin;
+    bucket.margin += row.score - row.opponentScore;
     bucket.fg += row.fgPct;
     bucket.turnovers += row.turnovers;
     bucket.points += row.score;
     bucket.opponentPoints += row.opponentScore;
-    if (row.fga > 0) {
-      bucket.fga += row.fga;
-      bucket.fgaGames++;
-    }
-    if (margin >= 15) {
-      bucket.blowouts15++;
-    }
-    if (distBucket) {
-      distBucket.margins.push(margin);
-      distBucket.pts.push(row.score);
-      distBucket.fgs.push(row.fgPct);
-      distBucket.tos.push(row.turnovers);
-    }
-  }
-
-  function quantileSorted(sorted, p) {
-    if (!sorted.length) return 0;
-    const idx = (sorted.length - 1) * p;
-    const lo = Math.floor(idx);
-    const hi = Math.ceil(idx);
-    if (lo === hi) return round1(sorted[lo]);
-    const frac = idx - lo;
-    return round1(sorted[lo] * (1 - frac) + sorted[hi] * frac);
-  }
-
-  function summarizeValues(arr) {
-    if (!arr.length) return { p10: 0, q1: 0, med: 0, q3: 0, p90: 0 };
-    const sorted = arr.slice().sort((a, b) => a - b);
-    return {
-      p10: quantileSorted(sorted, 0.1),
-      q1: quantileSorted(sorted, 0.25),
-      med: quantileSorted(sorted, 0.5),
-      q3: quantileSorted(sorted, 0.75),
-      p90: quantileSorted(sorted, 0.9),
-    };
-  }
-
-  function summarizeDistBucket(distBucket) {
-    return {
-      margin: summarizeValues(distBucket.margins),
-      pts: summarizeValues(distBucket.pts),
-      fg_pct: summarizeValues(distBucket.fgs),
-      turnovers: summarizeValues(distBucket.tos),
-    };
+    bucket.fga += row.fga;
   }
 
   function formatRestBucket(label, stats) {
@@ -136,28 +78,59 @@
     };
   }
 
-  function emptyRestContainer() {
-    const rest = new Map([...tier3Labels.values()].map(label => [label, emptyBucket()]));
-    const detail = new Map([...tier4Labels.values()].map(label => [label, emptyBucket()]));
-    const venue = new Map();
-    for (const homeAway of ['home', 'away']) {
-      venue.set(homeAway, new Map([...tier3Labels.values()].map(label => [label, emptyBucket()])));
+  function summarizeDistribution(values) {
+    if (!values.length) {
+      return { n: 0, mean: 0, p10: 0, q25: 0, median: 0, q75: 0, p90: 0, sd: 0, ci95: 0 };
     }
-    const diff = new Map(diffOrder.map(label => [label, {
-      games: 0,
-      homeWins: 0,
-      homeMargin: 0,
-      homeFg: 0,
-      awayFg: 0,
-    }]));
-    return { rest, detail, venue, diff };
+    const sorted = Float64Array.from(values).sort();
+    const n = sorted.length;
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += sorted[i];
+    const mean = sum / n;
+    let sq = 0;
+    for (let i = 0; i < n; i++) {
+      const d = sorted[i] - mean;
+      sq += d * d;
+    }
+    const sd = n > 1 ? Math.sqrt(sq / (n - 1)) : 0;
+    const ci95 = n > 0 ? 1.96 * (sd / Math.sqrt(n)) : 0;
+    const q = p => {
+      const idx = (n - 1) * p;
+      const lo = Math.floor(idx);
+      const hi = Math.ceil(idx);
+      if (lo === hi) return sorted[lo];
+      return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+    };
+    return {
+      n,
+      mean: round1(mean),
+      p10: round1(q(0.1)),
+      q25: round1(q(0.25)),
+      median: round1(q(0.5)),
+      q75: round1(q(0.75)),
+      p90: round1(q(0.9)),
+      sd: round1(sd),
+      ci95: round2(ci95),
+    };
   }
 
-  function formatRestContainer(container) {
+  function createRestAccumulator() {
+    const rest = new Map([...tier3Labels.values()].map(label => [label, emptyBucket()]));
+    const detail = new Map([...tier4Labels.values()].map(label => [label, emptyBucket()]));
+    const venue = new Map([
+      ['home', new Map([...tier3Labels.values()].map(label => [label, emptyBucket()]))],
+      ['away', new Map([...tier3Labels.values()].map(label => [label, emptyBucket()]))],
+    ]);
+    return { rest, detail, venue };
+  }
+
+  function finalizeRestAccumulator(acc) {
+    const rest = [...tier3Labels.values()].map(label => formatRestBucket(label, acc.rest.get(label)));
+    const restDetail = [...tier4Labels.values()].map(label => formatRestBucket(label, acc.detail.get(label)));
     const restVenue = [];
     for (const homeAway of ['home', 'away']) {
       for (const label of tier3Labels.values()) {
-        const stats = container.venue.get(homeAway).get(label);
+        const stats = acc.venue.get(homeAway).get(label);
         restVenue.push({
           team_home_away: homeAway,
           rest_group: label,
@@ -167,25 +140,65 @@
         });
       }
     }
+    return { rest, restDetail, restVenue };
+  }
 
-    const restDiff = diffOrder.map(label => {
-      const d = container.diff.get(label);
+  const MATCHUP_ORDER = [
+    { key: 'home_rested_vs_away_b2b', label: 'Home rested vs. Away back-to-back', sub: 'Home 1+ days off · Away 0 days', tone: 'accent' },
+    { key: 'home_2plus_vs_away_1', label: 'Home 2+ days vs. Away 1 day', sub: 'Moderate rest advantage at home', tone: 'accent-soft' },
+    { key: 'even_2plus', label: 'Even rest (Both 2+ days off)', sub: 'Baseline venue edge without fatigue', tone: 'neutral' },
+    { key: 'even_1day', label: 'Even rest (Both 1 day off)', sub: 'Normal conference turnaround', tone: 'neutral' },
+    { key: 'even_b2b', label: 'Even rest (Both consecutive day)', sub: 'Tournament & pod back-to-backs', tone: 'muted' },
+    { key: 'away_slight_edge', label: 'Home 1 day vs. Away 2+ days', sub: 'Visitor has extra recovery day', tone: 'secondary' },
+    { key: 'home_b2b_vs_away_rested', label: 'Home back-to-back vs. Away rested', sub: 'Home 0 days · Away 1+ days off', tone: 'secondary' },
+  ];
+
+  function classifyMatchup(homeTier, awayTier) {
+    const hr = tier3Rank.get(homeTier);
+    const ar = tier3Rank.get(awayTier);
+    if (hr === undefined || ar === undefined) return null;
+    if (hr >= 1 && ar === 0) return 'home_rested_vs_away_b2b';
+    if (hr === 2 && ar === 1) return 'home_2plus_vs_away_1';
+    if (hr === 2 && ar === 2) return 'even_2plus';
+    if (hr === 1 && ar === 1) return 'even_1day';
+    if (hr === 0 && ar === 0) return 'even_b2b';
+    if (hr === 1 && ar === 2) return 'away_slight_edge';
+    if (hr === 0 && ar >= 1) return 'home_b2b_vs_away_rested';
+    return null;
+  }
+
+  function createMatchupAccumulator() {
+    const groups = new Map(MATCHUP_ORDER.map(m => [m.key, { ...m, games: 0, homeWins: 0, homeMargin: 0 }]));
+    const matrix = new Map();
+    for (const hLabel of tier3Labels.values()) {
+      for (const aLabel of tier3Labels.values()) {
+        matrix.set(`${hLabel}|${aLabel}`, { homeRest: hLabel, awayRest: aLabel, games: 0, homeWins: 0, homeMargin: 0 });
+      }
+    }
+    return { groups, matrix };
+  }
+
+  function finalizeMatchupAccumulator(acc) {
+    const restMatchups = MATCHUP_ORDER.map(m => {
+      const g = acc.groups.get(m.key);
       return {
-        diff_group: label,
-        games: d.games,
-        home_win_pct: d.games ? round1((d.homeWins / d.games) * 100) : 0,
-        avg_home_margin: d.games ? round1(d.homeMargin / d.games) : 0,
-        home_fg_pct: d.games ? round1(d.homeFg / d.games) : 0,
-        away_fg_pct: d.games ? round1(d.awayFg / d.games) : 0,
+        key: g.key,
+        label: g.label,
+        sub: g.sub,
+        tone: g.tone,
+        games: g.games,
+        home_win_pct: g.games ? round1((g.homeWins / g.games) * 100) : 0,
+        home_avg_margin: g.games ? round1(g.homeMargin / g.games) : 0,
       };
     });
-
-    return {
-      rest: [...tier3Labels.values()].map(label => formatRestBucket(label, container.rest.get(label))),
-      restDetail: [...tier4Labels.values()].map(label => formatRestBucket(label, container.detail.get(label))),
-      restVenue,
-      restDiff,
-    };
+    const restMatrix = [...acc.matrix.values()].map(cell => ({
+      homeRest: cell.homeRest,
+      awayRest: cell.awayRest,
+      games: cell.games,
+      home_win_pct: cell.games ? round1((cell.homeWins / cell.games) * 100) : 0,
+      home_avg_margin: cell.games ? round1(cell.homeMargin / cell.games) : 0,
+    }));
+    return { restMatchups, restMatrix };
   }
 
   function isUsable(row) {
@@ -194,34 +207,32 @@
       && !(row.score === 0 && row.opponentScore === 0);
   }
 
-  function classifyRestDiff(homeRank, awayRank) {
-    if (homeRank > 0 && awayRank === 0) return 'Home rested vs. Away B2B';
-    if (homeRank === 2 && awayRank === 1) return 'Home 2+d vs. Away 1d';
-    if (homeRank === awayRank) return 'Even rest';
-    if (awayRank === 2 && homeRank === 1) return 'Away 2+d vs. Home 1d';
-    return 'Away rested vs. Home B2B';
+  function emptyDistBucket() {
+    return {
+      home: { margin: [], pts: [], fg_pct: [], turnovers: [] },
+      away: { margin: [], pts: [], fg_pct: [], turnovers: [] },
+    };
   }
 
   function calculate(games, teamRows, colorRows) {
     const seasons = new Map();
-    const seasonDists = new Map();
-    const overallDists = {
-      home: emptyDistBucket(),
-      away: emptyDistBucket(),
-    };
     const teams = new Map();
-    const restContainers = new Map([['all', emptyRestContainer()]]);
-    const gamePairs = new Map();
-
-    const getRestContainer = key => {
-      if (!restContainers.has(key)) {
-        restContainers.set(key, emptyRestContainer());
-      }
-      return restContainers.get(key);
-    };
+    const restAccBySeason = new Map([['all', createRestAccumulator()]]);
+    const matchupAccBySeason = new Map([['all', createMatchupAccumulator()]]);
+    const distRawBySeason = new Map([['all', emptyDistBucket()]]);
+    const gamesById = new Map();
 
     for (const row of games) {
       if (!isUsable(row)) continue;
+      const sKey = String(row.season);
+      if (!restAccBySeason.has(sKey)) restAccBySeason.set(sKey, createRestAccumulator());
+      if (!matchupAccBySeason.has(sKey)) matchupAccBySeason.set(sKey, createMatchupAccumulator());
+      if (!distRawBySeason.has(sKey)) distRawBySeason.set(sKey, emptyDistBucket());
+
+      if (row.gameId) {
+        if (!gamesById.has(row.gameId)) gamesById.set(row.gameId, []);
+        gamesById.get(row.gameId).push(row);
+      }
 
       if (row.homeAway === 'home' || row.homeAway === 'away') {
         const key = `${row.season}|${row.homeAway}`;
@@ -231,21 +242,16 @@
             team_home_away: row.homeAway,
             ...emptyBucket(),
           });
-          seasonDists.set(key, emptyDistBucket());
         }
-        addGame(seasons.get(key), row, seasonDists.get(key));
-        const oDist = overallDists[row.homeAway];
-        oDist.margins.push(row.score - row.opponentScore);
-        oDist.pts.push(row.score);
-        oDist.fgs.push(row.fgPct);
-        oDist.tos.push(row.turnovers);
+        addGame(seasons.get(key), row);
 
-        if (row.gameId) {
-          const pairKey = `${row.season}|${row.gameId}`;
-          if (!gamePairs.has(pairKey)) {
-            gamePairs.set(pairKey, { season: row.season, home: null, away: null });
-          }
-          gamePairs.get(pairKey)[row.homeAway] = row;
+        const margin = row.score - row.opponentScore;
+        for (const bucketKey of ['all', sKey]) {
+          const d = distRawBySeason.get(bucketKey)[row.homeAway];
+          d.margin.push(margin);
+          d.pts.push(row.score);
+          if (row.fgPct > 0) d.fg_pct.push(row.fgPct);
+          d.turnovers.push(row.turnovers);
         }
       }
 
@@ -278,50 +284,62 @@
         }
       }
 
-      const seasonKey = String(row.season);
-      const targets = [restContainers.get('all'), getRestContainer(seasonKey)];
-
       const tier3 = tier3Labels.get(row.restTier3.trim());
       if (tier3) {
-        for (const c of targets) {
-          addGame(c.rest.get(tier3), row);
-          const byVenue = c.venue.get(row.homeAway);
+        for (const bucketKey of ['all', sKey]) {
+          const acc = restAccBySeason.get(bucketKey);
+          addGame(acc.rest.get(tier3), row);
+          const byVenue = acc.venue.get(row.homeAway);
           if (byVenue) addGame(byVenue.get(tier3), row);
         }
       }
       const tier4 = tier4Labels.get(row.restTier4.trim());
       if (tier4) {
-        for (const c of targets) {
-          addGame(c.detail.get(tier4), row);
+        for (const bucketKey of ['all', sKey]) {
+          addGame(restAccBySeason.get(bucketKey).detail.get(tier4), row);
         }
       }
     }
 
-    for (const pair of gamePairs.values()) {
-      if (!pair.home || !pair.away) continue;
-      const homeLabel = tier3Labels.get(pair.home.restTier3.trim());
-      const awayLabel = tier3Labels.get(pair.away.restTier3.trim());
-      if (!homeLabel || !awayLabel) continue;
-      const homeRank = tier3Ranks.get(homeLabel);
-      const awayRank = tier3Ranks.get(awayLabel);
-      const diffLabel = classifyRestDiff(homeRank, awayRank);
-      const homeWin = pair.home.score > pair.home.opponentScore ? 1 : 0;
-      const homeMargin = pair.home.score - pair.home.opponentScore;
-
-      for (const c of [restContainers.get('all'), getRestContainer(String(pair.season))]) {
-        const bucket = c.diff.get(diffLabel);
-        bucket.games++;
-        bucket.homeWins += homeWin;
-        bucket.homeMargin += homeMargin;
-        bucket.homeFg += pair.home.fgPct;
-        bucket.awayFg += pair.away.fgPct;
+    // Pair home & away rows by game_id for rest-differential analysis
+    for (const pair of gamesById.values()) {
+      if (pair.length !== 2) continue;
+      const homeRow = pair.find(r => r.homeAway === 'home');
+      const awayRow = pair.find(r => r.homeAway === 'away');
+      if (!homeRow || !awayRow) continue;
+      const hTier = tier3Labels.get(homeRow.restTier3.trim());
+      const aTier = tier3Labels.get(awayRow.restTier3.trim());
+      if (!hTier || !aTier) continue;
+      const matchupKey = classifyMatchup(hTier, aTier);
+      const homeWin = homeRow.score > homeRow.opponentScore ? 1 : 0;
+      const homeMargin = homeRow.score - homeRow.opponentScore;
+      const sKey = String(homeRow.season);
+      for (const bucketKey of ['all', sKey]) {
+        const mAcc = matchupAccBySeason.get(bucketKey);
+        if (!mAcc) continue;
+        if (matchupKey && mAcc.groups.has(matchupKey)) {
+          const g = mAcc.groups.get(matchupKey);
+          g.games++;
+          g.homeWins += homeWin;
+          g.homeMargin += homeMargin;
+        }
+        const cell = mAcc.matrix.get(`${hTier}|${aTier}`);
+        if (cell) {
+          cell.games++;
+          cell.homeWins += homeWin;
+          cell.homeMargin += homeMargin;
+        }
       }
     }
 
-    const teamInfo = new Map(teamRows.map(row => [row.team_id, {
-      name: row.team_name,
-      conference: (row.conference_short_name || row.conference_name || 'Other').trim(),
-      conference_name: (row.conference_name || row.conference_short_name || 'Other').trim(),
+    const formatNoAllCaps = val => {
+      const raw = (val || '').trim();
+      return raw.replace(/\b([A-Z]{2,})\b/g, w => w[0] + w.slice(1).toLowerCase());
+    };
+    const teamMeta = new Map(teamRows.map(row => [row.team_id, {
+      name: formatNoAllCaps(row.team_name),
+      conference_name: formatNoAllCaps((row.conference_name || '').trim() || 'Independent / Other'),
+      conference_short_name: formatNoAllCaps((row.conference_short_name || '').trim() || 'Other'),
     }]));
 
     const teamColors = new Map();
@@ -332,19 +350,24 @@
       if (teamColors.has(row.team_id)) {
         throw new Error(`Duplicate team ID in colors.csv: ${row.team_id}`);
       }
-      teamColors.set(row.team_id, row.primary_color_hex);
+      teamColors.set(row.team_id, {
+        primary: row.primary_color_hex,
+        secondary: /^#[0-9a-f]{6}$/i.test(row.secondary_color_hex || '') ? row.secondary_color_hex : '#FFFFFF',
+      });
     }
 
     const teamResults = [];
+    const confCounts = new Map();
     for (const [id, stats] of teams) {
-      if (!teamInfo.has(id) || !teamColors.has(id) || stats.home_games < 20 || stats.away_games < 20) continue;
-      const info = teamInfo.get(id);
+      if (!teamMeta.has(id) || !teamColors.has(id) || stats.home_games < 20 || stats.away_games < 20) continue;
+      const meta = teamMeta.get(id);
+      const colors = teamColors.get(id);
       const homePct = (stats.home_wins / stats.home_games) * 100;
       const awayPct = (stats.away_wins / stats.away_games) * 100;
       teamResults.push({
-        team_location: info.name,
-        conference: info.conference,
-        conference_name: info.conference_name,
+        team_location: meta.name,
+        conference_name: meta.conference_name,
+        conference_short_name: meta.conference_short_name,
         home_win_pct: round1(homePct),
         away_win_pct: round1(awayPct),
         overall_win_pct: round1((stats.wins / stats.total_games) * 100),
@@ -355,48 +378,75 @@
         avg_home_margin: round1(stats.home_margin / stats.home_games),
         avg_away_margin: round1(stats.away_margin / stats.away_games),
         avg_fg_pct: round1(stats.fg / stats.total_games),
-        team_color: teamColors.get(id),
+        team_color: colors.primary,
+        team_secondary_color: colors.secondary,
       });
+      if (!confCounts.has(meta.conference_short_name)) {
+        confCounts.set(meta.conference_short_name, {
+          short: meta.conference_short_name,
+          full: meta.conference_name,
+          count: 0,
+        });
+      }
+      confCounts.get(meta.conference_short_name).count++;
     }
 
+    const conferences = [...confCounts.values()].sort((a, b) => d3.ascending(a.short, b.short));
+
     const seasonResults = [...seasons.values()].map(stats => {
-      const { wins, margin, fg, turnovers, points, opponentPoints, fga, fgaGames, blowouts15, ...row } = stats;
-      const distKey = `${row.season}|${row.team_home_away}`;
+      const { wins, margin, fg, turnovers, points, opponentPoints, fga, ...row } = stats;
       return {
         ...row,
         win_pct: round1((wins / stats.games) * 100),
         avg_margin: round1(margin / stats.games),
         avg_pts: round1(points / stats.games),
         opp_pts: round1(opponentPoints / stats.games),
-        avg_combined_pts: round1((points + opponentPoints) / stats.games),
-        avg_fga: fgaGames ? round1(fga / fgaGames) : 0,
-        blowout_15_pct: stats.games ? round1((blowouts15 / stats.games) * 100) : 0,
         avg_fg_pct: round1(fg / stats.games),
         avg_turnovers: round1(turnovers / stats.games),
-        dist: summarizeDistBucket(seasonDists.get(distKey)),
+        avg_fga: round1(fga / stats.games),
       };
     }).sort((a, b) => a.season - b.season || a.team_home_away.localeCompare(b.team_home_away));
 
-    const overallDist = {
-      home: summarizeDistBucket(overallDists.home),
-      away: summarizeDistBucket(overallDists.away),
-    };
-
     const restBySeason = {};
-    for (const [key, container] of restContainers.entries()) {
-      restBySeason[key] = formatRestContainer(container);
+    for (const [sKey, acc] of restAccBySeason.entries()) {
+      const finalized = finalizeRestAccumulator(acc);
+      const mFinalized = finalizeMatchupAccumulator(matchupAccBySeason.get(sKey));
+      restBySeason[sKey] = {
+        ...finalized,
+        ...mFinalized,
+      };
+    }
+
+    const boxDistributions = {};
+    for (const [sKey, raw] of distRawBySeason.entries()) {
+      boxDistributions[sKey] = {
+        home: {
+          margin: summarizeDistribution(raw.home.margin),
+          pts: summarizeDistribution(raw.home.pts),
+          fg_pct: summarizeDistribution(raw.home.fg_pct),
+          turnovers: summarizeDistribution(raw.home.turnovers),
+        },
+        away: {
+          margin: summarizeDistribution(raw.away.margin),
+          pts: summarizeDistribution(raw.away.pts),
+          fg_pct: summarizeDistribution(raw.away.fg_pct),
+          turnovers: summarizeDistribution(raw.away.turnovers),
+        },
+      };
     }
 
     const allRest = restBySeason.all;
 
     return {
       seasons: seasonResults,
-      overallDist,
       teams: teamResults.sort((a, b) => a.home_advantage - b.home_advantage),
+      conferences,
+      boxDistributions,
       rest: allRest.rest,
       restDetail: allRest.restDetail,
       restVenue: allRest.restVenue,
-      restDiff: allRest.restDiff,
+      restMatchups: allRest.restMatchups,
+      restMatrix: allRest.restMatrix,
       restBySeason,
     };
   }
@@ -412,7 +462,7 @@
     ]);
 
     const games = gameRows.map((row, index) => ({
-      gameId: row.game_id ? row.game_id.trim() : '',
+      gameId: row.game_id,
       season: number(row.season, 'season', 'cleaned_team_box.csv', index + 2),
       teamId: row.team_id,
       teamName: row.team_name,

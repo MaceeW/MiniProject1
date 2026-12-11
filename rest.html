@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rest Between Games &mdash; Home Court</title>
+<title>The Home Edge: Rest &amp; Fatigue Intervals (2017–2026)</title>
+<link rel="icon" type="image/png" href="thumbnail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=7">
 <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
@@ -15,12 +16,13 @@
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand-link" href="index.html">
-      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
         <circle cx="16" cy="16" r="14" fill="#D95D24"/>
         <path d="M2 16 H30 M16 2 V30" stroke="#FAF8F5" stroke-width="1.6" fill="none"/>
         <path d="M6 6 C11 11, 11 21, 6 26 M26 6 C21 11, 21 21, 26 26" stroke="#FAF8F5" stroke-width="1.6" fill="none"/>
       </svg>
-      <span>Home Court</span>
+      <span>The Home Edge</span>
+      <span class="brand-tag">Ncaa Division 1 · 2017–2026</span>
     </a>
     <nav class="site-nav" aria-label="Page navigation">
       <a href="index.html">Overview</a>
@@ -32,25 +34,25 @@
 </header>
 
 <section class="story-opener">
-  <svg class="court-watermark" viewBox="0 0 240 110" aria-hidden="true">
-    <line x1="8" y1="102" x2="232" y2="102" stroke="#D4C5B0" stroke-width="1.5"/>
-    <path d="M26 102 V68 A94 94 0 0 1 214 68 V102" fill="none" stroke="#D4C5B0" stroke-width="1.5"/>
-    <rect x="86" y="42" width="68" height="60" fill="#FAECE4" stroke="#D95D24" stroke-width="1.4"/>
-    <circle cx="120" cy="42" r="22" fill="none" stroke="#D95D24" stroke-width="1.4" stroke-dasharray="3 3"/>
-    <line x1="104" y1="90" x2="136" y2="90" stroke="#1D2024" stroke-width="2"/>
-    <circle cx="120" cy="83" r="4.5" fill="none" stroke="#D95D24" stroke-width="1.6"/>
-  </svg>
-
-  <h1>A Day of <em>Rest</em> Is a Game Changer</h1>
-  <p class="story-lead" id="restHeroSummary">
-    Measuring how consecutive-day turnarounds versus extra recovery affect shooting accuracy, turnovers, and win rate at home and on the road.
-  </p>
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow">Rest &amp; Recovery Analysis</span>
+      <h1>A Day of <em>Rest</em> Is a Game Changer</h1>
+      <p class="story-lead" id="restHeroSummary">
+        Measuring how consecutive-day turnarounds versus extra recovery affect shooting accuracy, turnovers, and win rate at home and on the road.
+      </p>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-court-img" style="max-width:340px" src="images/rest-turnaround.png" alt="Editorial illustration of a basketball, stopwatch, and sneaker on hardwood">
+      <span class="hero-visual-caption">Turnaround intervals &middot; Same-season games</span>
+    </div>
+  </div>
 
   <div class="headline-stats" id="restKpiStrip" aria-label="Rest statistics">
-    <div class="stat-item is-featured"><span class="stat-figure num">&mdash;</span><span class="stat-label">Consecutive day win %</span><span class="stat-sub">Waiting for data...</span></div>
-    <div class="stat-item"><span class="stat-figure num">&mdash;</span><span class="stat-label">2+ days off win %</span><span class="stat-sub">Waiting for data...</span></div>
-    <div class="stat-item"><span class="stat-figure num">&mdash;</span><span class="stat-label">Rest advantage gap</span><span class="stat-sub">Waiting for data...</span></div>
-    <div class="stat-item"><span class="stat-figure num">&mdash;</span><span class="stat-label">Same-season games</span><span class="stat-sub">Waiting for data...</span></div>
+    <div class="stat-item is-featured"><span class="stat-figure num">--</span><span class="stat-label">Consecutive day win %</span><span class="stat-sub">Waiting for data...</span></div>
+    <div class="stat-item"><span class="stat-figure num">--</span><span class="stat-label">2+ days off win %</span><span class="stat-sub">Waiting for data...</span></div>
+    <div class="stat-item"><span class="stat-figure num">--</span><span class="stat-label">Rest advantage gap</span><span class="stat-sub">Waiting for data...</span></div>
+    <div class="stat-item"><span class="stat-figure num">--</span><span class="stat-label">Same-season games</span><span class="stat-sub">Waiting for data...</span></div>
   </div>
 </section>
 
@@ -61,11 +63,12 @@
   <section class="chapter">
     <div class="chapter-intro">
       <div>
-        <h2>Performance by days of rest &mdash; and the "rest vs. rust" sweet spot</h2>
+        <h2>Performance by days of rest &amp; matchup differential</h2>
         <p class="chapter-desc">Each game's rest is counted from that team's previous game in the same season.</p>
       </div>
       <div class="controls">
-        <select id="restSeasonPick" name="restSeason" aria-label="Filter rest view by season"></select>
+        <label class="control-label" for="restSeasonPick">Season</label>
+        <select id="restSeasonPick" aria-label="Filter rest section by season"></select>
         <div class="pill-tabs" id="metricToggle" role="group" aria-label="Select rest metric">
           <button type="button" data-metric="win_pct" aria-pressed="true">Win rate</button>
           <button type="button" data-metric="avg_margin" aria-pressed="false">Avg margin</button>
@@ -93,21 +96,17 @@
       </div>
     </div>
 
-    <div class="surface-card rest-diff-card">
-      <div class="rest-diff-header">
-        <div>
-          <h3 class="sub-heading">Head-to-head rest differential: Home rest vs. Away rest</h3>
-          <p class="sub-note" id="restDiffNote" style="margin-bottom:10px">
-            Comparing paired games by relative rest isolates physical recovery from facing a road team on a back-to-back.
-          </p>
-        </div>
-        <div class="legend legend-inline" style="margin-bottom:6px">
-          <span class="legend-item"><i class="swatch swatch-box" style="background:var(--accent)"></i>Home rest edge</span>
-          <span class="legend-item"><i class="swatch swatch-box" style="background:var(--ink)"></i>Even rest</span>
-          <span class="legend-item"><i class="swatch swatch-box" style="background:var(--secondary)"></i>Away rest edge</span>
-        </div>
+    <div class="rest-diff-grid">
+      <div class="surface-card">
+        <h3 class="sub-heading">Rest-differential matchups: Home vs. Away rest</h3>
+        <p class="sub-note" id="restDiffNote">Pairing both teams in each game isolates physical recovery from facing a fatigued road opponent.</p>
+        <svg id="restDiffChart" viewBox="0 0 740 310" role="img" aria-label="Horizontal bar chart of home win rate by home versus away rest differential"></svg>
       </div>
-      <svg id="restDiffChart" viewBox="0 0 760 250" role="img" aria-label="Home win rate by rest differential between home and away teams"></svg>
+      <div class="surface-card">
+        <h3 class="sub-heading">3&times;3 Home &times; Away rest matrix</h3>
+        <p class="sub-note">Home win %, scoring margin, and game volume across every rest combination.</p>
+        <div id="restMatrix"></div>
+      </div>
     </div>
 
     <div class="rest-tables-grid">
@@ -119,10 +118,13 @@
         </div>
       </div>
       <div>
-        <h3 class="sub-heading">Four-tier breakdown</h3>
-        <p class="sub-note rest-sweet-callout" id="restDetailNote">Separates 2&ndash;3 day turnarounds from 4+ day extended breaks.</p>
+        <h3 class="sub-heading">Four-tier breakdown: the 2&ndash;3 day sweet spot</h3>
+        <p class="sub-note">Separates 2&ndash;3 day turnarounds from 4+ day extended breaks.</p>
         <div class="table-scroll">
           <table class="data-table" id="restDetailTable"></table>
+        </div>
+        <div class="sweet-spot-note">
+          <strong>Rhythm vs. recovery:</strong> Teams with <strong>2&ndash;3 days off</strong> hit peak win rate and margin, while <strong>4+ days off</strong> softens toward 50%.
         </div>
       </div>
     </div>
@@ -132,57 +134,72 @@
 
 <div class="tip" id="tip"></div>
 
-<script src="shared.js"></script>
-<script src="data.js"></script>
+<script src="shared.js?v=7"></script>
+<script src="data.js?v=6"></script>
 <script>
 const { fmtSigned, renderRestModule } = window.CourtEdge;
 
-window.CourtEdgeData.load().then(({ seasons, rest, restDetail: detail, restVenue: venue, restDiff, restBySeason }) => {
+window.CourtEdgeData.load().then(({ seasons, rest, restDetail: detail, restVenue: venue, restMatchups, restMatrix, restBySeason }) => {
   const restApi = renderRestModule({
     restRaw: rest,
     detailRaw: Array.isArray(detail) ? detail : [],
     venueRaw: venue,
-    diffRaw: restDiff,
-    restBySeason,
+    matchupsRaw: restMatchups,
+    matrixRaw: restMatrix,
+    seasonLabel: '2017–2026',
     narrativeSelector: '#restHeroSummary',
   });
 
   const years = [...new Set(seasons.map(d => Number(d.season)))].sort((a, b) => b - a);
-  const sel = d3.select('#restSeasonPick');
-  sel.append('option').attr('value', 'all').text('All ten seasons (2017–2026)');
-  years.forEach(y => sel.append('option').attr('value', y).text(`${y} regular season`));
-  sel.on('change', function () {
-    restApi.setSeason(this.value);
+  const pick = d3.select('#restSeasonPick');
+  pick.append('option').attr('value', 'all').text('All ten seasons (2017–2026)');
+  years.forEach(y => pick.append('option').attr('value', String(y)).text(`${y} regular season${y === 2021 ? ' (Covid)' : ''}`));
+
+  function renderKpis(rows) {
+    const back = rows.find(d => d.rest_group === 'Consecutive day');
+    const oneDay = rows.find(d => d.rest_group === '1 day off');
+    const rested = rows.find(d => d.rest_group === '2+ days off');
+    const totalGames = d3.sum(rows, d => d.games);
+    const gap = back && rested ? (rested.win_pct - back.win_pct).toFixed(1) : '--';
+
+    d3.select('#restKpiStrip').html(`
+      <div class="stat-item is-featured">
+        <span class="stat-figure num">${back ? back.win_pct.toFixed(1) + '%' : '--'}</span>
+        <span class="stat-label">Consecutive day win %</span>
+        <span class="stat-sub">${back ? d3.format(',')(back.games) + ' team-games' : ''} (${back ? fmtSigned(back.avg_margin, 1, ' pts') : ''})</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-figure num">${rested ? rested.win_pct.toFixed(1) + '%' : '--'}</span>
+        <span class="stat-label">2+ days off win %</span>
+        <span class="stat-sub">${rested ? d3.format(',')(rested.games) + ' team-games' : ''} (${rested ? fmtSigned(rested.avg_margin, 1, ' pts') : ''})</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-figure num">${gap === '--' ? '--' : '+' + gap + ' pp'}</span>
+        <span class="stat-label">Rest advantage gap</span>
+        <span class="stat-sub">1 day off sits at ${oneDay ? oneDay.win_pct.toFixed(1) + '%' : '--'}</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-figure num">${d3.format(',')(totalGames)}</span>
+        <span class="stat-label">Same-season samples</span>
+        <span class="stat-sub">Excludes season openers</span>
+      </div>
+    `);
+  }
+
+  renderKpis(restApi.restRows);
+  pick.on('change', function () {
+    const key = this.value;
+    const rData = restBySeason[key] || restBySeason.all;
+    restApi.updateData({
+      restRaw: rData.rest,
+      detailRaw: rData.restDetail,
+      venueRaw: rData.restVenue,
+      matchupsRaw: rData.restMatchups,
+      matrixRaw: rData.restMatrix,
+      seasonLabel: key === 'all' ? '2017–2026' : key,
+    });
+    renderKpis(rData.rest);
   });
-
-  const back = rest.find(d => d.rest_group === 'Consecutive day');
-  const oneDay = rest.find(d => d.rest_group === '1 day off');
-  const rested = rest.find(d => d.rest_group === '2+ days off');
-  const totalGames = d3.sum(rest, d => d.games);
-  const gap = back && rested ? (rested.win_pct - back.win_pct).toFixed(1) : '—';
-
-  d3.select('#restKpiStrip').html(`
-    <div class="stat-item is-featured">
-      <span class="stat-figure num">${back ? back.win_pct.toFixed(1) + '%' : '—'}</span>
-      <span class="stat-label">Consecutive day win %</span>
-      <span class="stat-sub">${back ? d3.format(',')(back.games) + ' team-games' : ''} (${back ? fmtSigned(back.avg_margin, 1, ' pts') : ''})</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-figure num">${rested ? rested.win_pct.toFixed(1) + '%' : '—'}</span>
-      <span class="stat-label">2+ days off win %</span>
-      <span class="stat-sub">${rested ? d3.format(',')(rested.games) + ' team-games' : ''} (${rested ? fmtSigned(rested.avg_margin, 1, ' pts') : ''})</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-figure num">${gap === '—' ? '—' : '+' + gap + ' pp'}</span>
-      <span class="stat-label">Rest advantage gap</span>
-      <span class="stat-sub">1 day off sits at ${oneDay ? oneDay.win_pct.toFixed(1) + '%' : '—'}</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-figure num">${d3.format(',')(totalGames)}</span>
-      <span class="stat-label">Same-season samples</span>
-      <span class="stat-sub">Excludes season openers</span>
-    </div>
-  `);
 }).catch(err => {
   d3.select('#errorBanner').attr('hidden', null).html(
     '<strong>Unable to load the project CSV data.</strong><br>' +
