@@ -16,9 +16,9 @@ Source: the official **2027 Love Data Week NCAA Women's Basketball dataset**, in
 
 Prepared project files:
 
-- `cleaned_team_box.csv` — team game-box records
-- `cleaned_teams.csv` — team metadata
-- `colors.csv` — team conference/color metadata
+- `cleaned_team_box.csv` team game-box records
+- `cleaned_teams.csv` team metadata
+- `colors.csv` team conference/color metadata
 
 Data preparation included:
 
